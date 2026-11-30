@@ -24,7 +24,7 @@ için `curl --interface en13` kullan. Önce mevcut SSH kontrol oturumunu
 `ssh -S "$HOME/.ssh/atelyam-deploy.sock" -O check ubuntu@216.250.11.255`
 ile kontrol et. Oturum açıksa SSH/SCP işlemlerinde aynı kontrol soketini kullan.
 Oturum kapalıysa ve yetkili anahtar yoksa kullanıcı Terminal'de
-`bash output/deploy/Servere-Baglan.command` ile parolasını gizli girerek
+`bash deploy/Servere-Baglan.command` ile parolasını gizli girerek
 bağlanabilir. Bu yardımcı yalnız SSH oturumu açar; veri aktarmaz veya yazmaz.
 
 Kategori/satıcı kimlikleri, tekrar kontrolü ve haftalık kota canlı veritabanından

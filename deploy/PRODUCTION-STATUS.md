@@ -29,7 +29,7 @@ Sunucu kayıtları: `/home/ubuntu/atelyam-imports/banners-20261130/`.
   canlı medya dosyaları ve yerel kaynaklar korunur.
 - Mac'teki VPN rotası erişimi engelleyebiliyor. Ethernet `en13` ile erişim
   doğrulandı. Mevcut SSH oturumu: `~/.ssh/atelyam-deploy.sock`;
-  yeniden bağlantı yardımcısı `output/deploy/Servere-Baglan.command`.
+  yeniden bağlantı yardımcısı `deploy/Servere-Baglan.command`.
 
 Sunucu: `216.250.11.255` · Sürüm: `20261128T190539Z`
 

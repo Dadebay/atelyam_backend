@@ -1,26 +1,41 @@
-# Python
-__pycache__/
-*.py[cod]
-*$py.class
-
-# Django
-*.log
-db.sqlite3
-
-# Virtual environments
-.venv/
-venv/
-env/
-
-# Environment files
+# Local configuration, credentials and database exports
 .env
 .env.*
+!.env.example
+fason_*.sql
+data.json
+split_file_*
+*.dump
+*.sqlite3
+*.jks
+*.keystore
+*.p8
+*.pem
+/backend/notifications/atelyam.json
 
-# Service credentials
-notifications/atelyam.json
-
-# macOS
+# Separate mobile repositories and local operational artifacts
+/app/
+/sms-app/
+/old/
+/output/
+/.claude/
 .DS_Store
+**/__pycache__/
+*.pyc
+*.log
+**/node_modules/
+**/dist/
+**/build/
+.venv/
 
-# User uploads / heavy files
-media/
+# Runtime media is private; the reviewed generated logos are explicitly tracked.
+/backend/media/
+/backend/static/
+/backend/imports/**/raw/
+/backend/imports/**/production/
+/backend/imports/**/live-inventory-*.json
+/backend/imports/**/production-*.json
+/backend/imports/**/verification.json
+/backend/imports/**/clothing-selection.json
+/backend/imports/**/last-selection.json
+/backend/imports/**/*-review.webp

@@ -1,0 +1,41 @@
+{
+  "method": "Built-in image_gen; cwebp format conversion",
+  "banners": [
+    {
+      "key": "fashion",
+      "id": 30,
+      "image": "benners/atelyam-fashion-v1.webp",
+      "size": [
+        1774,
+        887
+      ],
+      "bytes": 123890,
+      "visible": true,
+      "place": 0
+    },
+    {
+      "key": "bridal",
+      "id": 31,
+      "image": "benners/atelyam-bridal-v1.webp",
+      "size": [
+        1774,
+        887
+      ],
+      "bytes": 161780,
+      "visible": true,
+      "place": 10
+    },
+    {
+      "key": "beauty",
+      "id": 32,
+      "image": "benners/atelyam-beauty-v1.webp",
+      "size": [
+        1774,
+        887
+      ],
+      "bytes": 120590,
+      "visible": true,
+      "place": 20
+    }
+  ]
+}

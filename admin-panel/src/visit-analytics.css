@@ -1,0 +1,40 @@
+.visit-page{padding:32px;max-width:1600px;margin:0 auto}
+.visit-heading{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:24px}
+.visit-eyebrow{color:#66836b;font-size:11px;font-weight:700;letter-spacing:.12em;margin:0 0 8px}
+.visit-heading h1{font-size:32px;margin:0 0 8px;color:#183c29}
+.visit-heading p:last-child{margin:0;color:#718371;font-size:14px}
+.visit-refresh,.visit-presets button,.visit-pagination button{border:1px solid #dce6d8;background:#fff;border-radius:12px;color:#205a3d;padding:10px 14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600}
+.visit-refresh{white-space:nowrap}.visit-refresh:hover,.visit-presets button:hover{background:#ecf4e7}
+.visit-filters{display:flex;align-items:end;gap:14px;flex-wrap:wrap;padding:18px 20px;background:#eef3eb;border-radius:18px;margin-bottom:24px}
+.visit-presets{display:flex;gap:6px;flex-wrap:wrap;margin-right:auto;align-self:center}
+.visit-presets button{font-size:12px;padding:10px}
+.visit-filters label{display:flex;flex-direction:column;gap:6px;font-size:11px;font-weight:600;color:#667e66}
+.visit-filters input{border:1px solid #d9e4d5;border-radius:10px;padding:9px 11px;background:#fff;color:#23442d;min-width:135px}
+.visit-filters small{font-size:11px;color:#69806c;padding-bottom:10px}
+.visit-data{position:relative;min-height:280px}.visit-loading{position:absolute;inset:0;z-index:2;background:#f4f7f3b3;display:flex;align-items:start;justify-content:center;padding-top:75px;color:#356442;pointer-events:none;font-weight:600;backdrop-filter:blur(1px)}
+.visit-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:24px}
+.visit-metric{border:1px solid #dfe8dc;border-radius:20px;padding:22px;background:white;min-width:0}
+.visit-metric span{display:flex;gap:10px;align-items:center;color:#6c806d;font-size:12px;font-weight:600}
+.visit-metric strong{display:block;margin-top:18px;font-size:36px;letter-spacing:-.04em;color:#1f4c31;font-variant-numeric:tabular-nums}
+.visit-chart,.visit-ranking{background:white;border:1px solid #dfe8dc;border-radius:20px;overflow:hidden;margin-bottom:24px}
+.visit-chart{padding:24px}.visit-section-heading{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.visit-section-heading h2{font-size:18px;margin:0}.visit-legend{display:flex;gap:16px;font-size:11px;color:#6b7e69}
+.visit-legend span{display:flex;align-items:center;gap:6px}.visit-legend span:before{content:'';width:16px;height:3px;background:#205a3d;display:block}.visit-legend span+span:before{background:#85ac79}
+.visit-chart svg{width:100%;height:180px;margin-top:24px;display:block}
+.visit-chart-dates{display:flex;justify-content:space-between;color:#80917d;font-size:11px;padding:0 2.5%}
+.visit-daily-values{margin-top:18px;font-size:12px;color:#66816b}.visit-daily-values summary{cursor:pointer;width:fit-content}.visit-daily-values>div{max-height:280px;overflow:auto;margin-top:14px}
+.visit-daily-values table{width:100%;border-collapse:collapse}.visit-daily-values th,.visit-daily-values td{text-align:left;padding:8px;border-bottom:1px solid #eef2ec}
+.visit-tabs{display:flex;gap:6px;padding:16px 18px;border-bottom:1px solid #e8eee5;overflow:auto}
+.visit-tabs button{border:0;border-radius:12px;background:transparent;color:#70856e;font-weight:600;padding:12px 16px;white-space:nowrap;font-size:13px}.visit-tabs button[aria-selected=true]{background:#e1efd9;color:#285638}
+.visit-ranking-controls{display:flex;justify-content:space-between;gap:16px;padding:18px 24px}
+.visit-search{display:flex;align-items:center;gap:9px;color:#81947f;max-width:420px;flex:1}.visit-search input{border:0;outline:none;background:transparent;min-width:0;width:100%;font-size:13px}.visit-search:focus-within{outline:2px solid #8bcaa7;outline-offset:6px;border-radius:6px}
+.visit-sort{display:flex;align-items:center;gap:5px;color:#618168}.visit-sort select{border:0;background:transparent;color:#41634a;font-size:12px;max-width:190px}
+.visit-table-wrap{overflow:auto}.visit-table{border-collapse:collapse;width:100%;text-align:left;min-width:620px}.visit-table th{font-size:11px;color:#83937c;font-weight:600;background:#f9fbf7;padding:13px 24px;white-space:nowrap}.visit-table td{padding:16px 24px;border-top:1px solid #eef2eb;font-size:12px;color:#73836f}.visit-table tbody tr:hover{background:#fafcf8}
+.visit-entity{display:flex;align-items:center;gap:12px;min-width:190px}.visit-rank{color:#99a58d;width:20px;text-align:right;font-variant-numeric:tabular-nums}.visit-entity img,.visit-no-image{width:42px;height:50px;border-radius:9px;flex:none;background:#f1f5ed;display:grid;place-items:center}.visit-entity strong{display:block;font-size:13px;font-weight:600;color:#274d30}.visit-entity small{display:block;margin-top:4px;color:#9baa94;font-size:10px}
+.visit-table td.visit-numeric{font-variant-numeric:tabular-nums;color:#2c5a39;font-size:15px}.visit-empty{padding:48px 24px;text-align:center;color:#8a9b80}.visit-empty>svg{margin:0 auto 14px}.visit-empty h3{font-size:17px;color:#54714c;margin:0 0 8px}.visit-empty p{font-size:13px;margin:0 auto;max-width:500px;line-height:1.6}
+.visit-pagination{display:flex;gap:14px;align-items:center;justify-content:end;padding:16px 24px;border-top:1px solid #e8eee5;font-size:13px;color:#56764e}
+.visit-explanation{padding:4px 2px;color:#809177;font-size:12px;line-height:1.6}.visit-explanation strong{color:#526e49}.visit-explanation p{margin:6px 0}.visit-explanation small{color:#6e8865}
+.visit-spinning{animation:visit-spin 1.5s linear infinite}@keyframes visit-spin{to{transform:rotate(360deg)}}
+@media(max-width:1100px){.visit-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.visit-page{padding:24px}.visit-presets{width:100%}}
+@media(max-width:600px){.visit-page{padding:18px 12px}.visit-heading{align-items:start;gap:10px}.visit-heading h1{font-size:25px}.visit-refresh{font-size:12px;padding:9px}.visit-heading p:last-child{font-size:12px;line-height:1.5}.visit-filters{padding:14px;gap:10px}.visit-filters small{width:100%;padding:0}.visit-metrics{gap:10px}.visit-metric{padding:16px}.visit-metric span{font-size:11px;gap:6px}.visit-metric strong{font-size:29px;margin-top:12px}.visit-chart{padding:18px 12px}.visit-section-heading{flex-wrap:wrap;gap:12px}.visit-tabs{padding:10px}.visit-tabs button{padding:10px;font-size:12px}.visit-ranking-controls{padding:16px;flex-wrap:wrap}.visit-search{flex-basis:100%}.visit-table th,.visit-table td{padding:12px}.visit-explanation{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.visit-spinning{animation:none}}

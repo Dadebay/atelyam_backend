@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url'
 
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE_PATH || 'playwright')
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../dist')
-const output = path.resolve(process.env.VISIT_TEST_OUTPUT || '../output/analytics')
+const output = path.resolve(process.env.VISIT_TEST_OUTPUT || '../.local/output/analytics')
 await mkdir(output, { recursive: true })
 const server = http.createServer(async (req, res) => {
   try {

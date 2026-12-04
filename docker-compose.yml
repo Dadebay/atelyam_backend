@@ -5,7 +5,7 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql/data
       # Sadece BOS veritabaninda, ilk calistirmada yuklenir
-      - ./fason_latest.sql:/docker-entrypoint-initdb.d/01_fason.sql:ro
+      - ./.local/database/fason_latest.sql:/docker-entrypoint-initdb.d/01_fason.sql:ro
       - ./backend/db/migrations/0001_legacy_indexes.sql:/docker-entrypoint-initdb.d/02_indexes.sql:ro
       - ./backend/db/migrations/0002_admin_foundation.sql:/docker-entrypoint-initdb.d/03_admin.sql:ro
       - ./backend/db/migrations/0003_targeted_push.sql:/docker-entrypoint-initdb.d/04_targeted_push.sql:ro
@@ -60,7 +60,7 @@ services:
     depends_on:
       - api
     volumes:
-      - ./admin-panel:/app
+      - ./admin:/app
       - admin_node_modules:/app/node_modules
     ports:
       - "127.0.0.1:5173:5173"

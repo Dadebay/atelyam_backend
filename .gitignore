@@ -14,10 +14,9 @@ split_file_*
 /backend/notifications/atelyam.json
 
 # Separate mobile repositories and local operational artifacts
-/app/
-/sms-app/
-/old/
-/output/
+/mobile/app/
+/mobile/sms/
+/.local/
 /.claude/
 .DS_Store
 **/__pycache__/

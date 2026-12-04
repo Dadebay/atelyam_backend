@@ -12,7 +12,7 @@ araştırma, manifest ve görsel hazırlığı içindir; yerel veritabanına ür
 Bu akış için yerel Docker başlatılmaz. Aşağıdaki Docker komutları ilk yerel
 partinin geçmişini belgeler; haftalık canlı aktarım için kullanılmaz.
 
-Önce `deploy/PRODUCTION-STATUS.md` okunur. SSH hedefi
+Önce `backend/deploy/PRODUCTION-STATUS.md` okunur. SSH hedefi
 `ubuntu@216.250.11.255`; etkin backend yolu
 `systemctl show atelyam -p WorkingDirectory --value` ile doğrulanır.
 Bilinen Python ortamı `/home/ubuntu/venv/bin/python`, Django ayarı
@@ -24,7 +24,7 @@ için `curl --interface en13` kullan. Önce mevcut SSH kontrol oturumunu
 `ssh -S "$HOME/.ssh/atelyam-deploy.sock" -O check ubuntu@216.250.11.255`
 ile kontrol et. Oturum açıksa SSH/SCP işlemlerinde aynı kontrol soketini kullan.
 Oturum kapalıysa ve yetkili anahtar yoksa kullanıcı Terminal'de
-`bash deploy/Servere-Baglan.command` ile parolasını gizli girerek
+`bash backend/deploy/Servere-Baglan.command` ile parolasını gizli girerek
 bağlanabilir. Bu yardımcı yalnız SSH oturumu açar; veri aktarmaz veya yazmaz.
 
 Kategori/satıcı kimlikleri, tekrar kontrolü ve haftalık kota canlı veritabanından

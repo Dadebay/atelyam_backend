@@ -6,12 +6,23 @@ SMS API use `http://216.250.11.255:7000`. `enable-http.sh` adds the admin/API
 routes to the existing listener and allows its session cookies over HTTP;
 traffic is unencrypted. Legacy mobile, Django admin and media paths stay intact.
 The HTTPS instructions below are an optional future migration, not a pending
-requirement for this deployment. See `deploy/PRODUCTION-STATUS.md` for
+requirement for this deployment. See [PRODUCTION-STATUS.md](PRODUCTION-STATUS.md) for
 the applied production state and verified backup locations.
 
 This package updates code against the **existing live `fason` database**.
 It contains no local database dump, local passwords, Firebase private keys,
 customer photos, dependency directories, or mobile release build.
+
+## Local workspace
+
+Deployment sources live in `backend/deploy/`. From the workspace root, connect
+with `bash backend/deploy/Servere-Baglan.command`. Local backups and packages
+are kept in the ignored `.local/output/deploy/` directory.
+
+After building the current Go binary at `.local/output/deploy/build/bin/atelyam-api`
+and the admin UI with `npm --prefix admin run build`, run
+`python3 backend/deploy/build_release.py` to prepare a package. Packaging is local;
+it does not upload or install anything on the server.
 
 ## Changes
 

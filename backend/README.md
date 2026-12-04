@@ -2,11 +2,12 @@
 
 - `app/`, `mobile/`, `notifications/`, `manage.py`: mevcut Django mobil API.
 - `backend-go/`: yeni Go admin ve SMS API.
-- `../admin-panel/`: React yönetim paneli; kendi üst düzey klasöründedir.
+- `../admin/`: React yönetim paneli; kendi üst düzey klasöründedir.
 - `db/migrations/`: mevcut verileri koruyan ek SQL migration dosyaları.
 - `media/`: yerel ürün görselleri; Git ve Docker imajı dışında tutulur.
+- `deploy/`: sunucu bağlantısı, dağıtım paketleme ve doğrulama araçları.
 
-Eski yedekler ve ilk kurulum yardımcıları `../old/` altındadır.
+Eski yedekler ve ilk kurulum yardımcıları `../.local/archive/` altındadır.
 
 Çalıştırma komutlarını **üst klasörde** uygulayın:
 

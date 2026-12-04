@@ -10,7 +10,7 @@ docker compose up -d db api admin
 Panel: <http://localhost:5173/>. Yerel derleme kontrolü:
 
 ```sh
-cd admin-panel && npm run build
+cd admin && npm run build
 ```
 
 Vite, Docker içindeki `/api` ve `/media` isteklerini `api:8080` servisine yönlendirir.

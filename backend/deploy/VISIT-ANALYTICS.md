@@ -59,7 +59,7 @@ reverse the migrations or restore an old database merely to roll back code.
 
 Final deployment: `20261129T081454Z`.
 Server backup: `/home/ubuntu/atelyam-backups/visit-analytics-20261129T081454Z`.
-Mac backup: `output/deploy/production-visits-backup-20261129T081454Z`.
+Mac backup: `.local/output/deploy/production-visits-backup-20261129T081454Z`.
 
 ## Verification, 29 November 2026
 
@@ -82,5 +82,5 @@ Mac backup: `output/deploy/production-visits-backup-20261129T081454Z`.
   service on the Android device remained active.
 
 The customer app installed on Android is a debug test build pointing at production.
-Release signing is unavailable locally because `app/android/key.properties` is
+Release signing is unavailable locally because `mobile/app/android/key.properties` is
 missing. No store release was published and no signing credentials were replaced.

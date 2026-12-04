@@ -1,5 +1,27 @@
 # Atelyam sunucu geçişi — 29 Kasım 2026
 
+## 3 Aralık — OTP yeniden gönderim düzeltmesi
+
+- Yönetici panelindeki yeniden gönderme işlemi, eski OTP'nin tarihini koruduğu
+  için telefonun 10 dakikalık gönderim filtresine takılıyordu. İş kuyruğa ekleniyor
+  ancak dashboard saymıyor; iş alımı sırasında da süresi geçmiş sayılıyordu.
+- Açık yeniden gönderme isteği artık aynı kod için yeni bir 10 dakikalık gönderim
+  süresi başlatır. Kullanılmış, daha yeni bir kodla değiştirilmiş veya hâlen
+  gönderilmekte olan kayıtları reddeden kontroller korunur.
+- Hata ayrı PostgreSQL test veritabanında eski kodla tekrar üretildi. Düzeltilmiş
+  TM/UZ yeniden gönderim testleri ve Go birim testleri geçti; Linux API derlendi.
+  Canlı API güncellendi, şema ve yapılandırma değişmedi. Önceki binary yedeği:
+  `/home/ubuntu/atelyam-backups/sms-resend-20261203/`.
+- İstenen iki kayıt (TM 3176 ve 3180), bağlı Android telefonda 3 Aralık 13:44
+  Aşkabat saatinde birer denemeyle `sent` durumuna geçti. Telefonun SMS işlemi,
+  uygulamadaki gönderildi kartları ve canlı paneldeki Sent durumları doğrulandı.
+  Bu, operatöre gönderimin başarılı olduğunu gösterir; alıcı teslim teyidi yoktur.
+- Arka plan servisi yalnız bildirim gösterir; gerçek otomatik OTP gönderimi hâlâ
+  uygulama ön plandayken çalışır. İlk isteklerin neden kaçtığı geçmiş telefon
+  kayıtlarından kesinleştirilemedi. Diğer eski bekleyen kodlar gönderilmedi.
+- SSH yardımcısının macOS Bash 3.2 boş dizi hatası düzeltildi; bağlı Ethernet
+  yoksa Wi-Fi arayüzünü kullanır. Yeniden bağlantı ve canlı erişim doğrulandı.
+
 ## 30 Kasım — üç marka bannerı
 
 Hazırlanan moda, gelinlik ve güzellik bannerları canlıya aktarıldı (kimlikler
@@ -29,7 +51,7 @@ Sunucu kayıtları: `/home/ubuntu/atelyam-imports/banners-20261130/`.
   canlı medya dosyaları ve yerel kaynaklar korunur.
 - Mac'teki VPN rotası erişimi engelleyebiliyor. Ethernet `en13` ile erişim
   doğrulandı. Mevcut SSH oturumu: `~/.ssh/atelyam-deploy.sock`;
-  yeniden bağlantı yardımcısı `deploy/Servere-Baglan.command`.
+  yeniden bağlantı yardımcısı `backend/deploy/Servere-Baglan.command`.
 
 Sunucu: `216.250.11.255` · Sürüm: `20261128T190539Z`
 
@@ -76,7 +98,7 @@ Sunucu yedeği: `/home/ubuntu/atelyam-backups/20261128T190539Z`.
 - `before.json` ve `preservation-result.txt`: verilerin korunduğunu gösteren kayıtlar.
 - Nginx yapılandırma yedeği ve eski kategori görsel yolları saklandı.
 
-Mac yedek klasörü: `output/deploy/production-backup-20261128T190539Z`. Tam veritabanı ve kod/görsel yedeği Mac’e aktarıldı; iki SHA-256 karşılaştırması da geçti. Sonuç `LOCAL-BACKUP-VERIFICATION.txt` dosyasında tutulur.
+Mac yedek klasörü: `.local/output/deploy/production-backup-20261128T190539Z`. Tam veritabanı ve kod/görsel yedeği Mac’e aktarıldı; iki SHA-256 karşılaştırması da geçti. Sonuç `LOCAL-BACKUP-VERIFICATION.txt` dosyasında tutulur.
 
 Yeni kod: `/home/ubuntu/atelyam-releases/20261128T190539Z`.
 Eski kod/görseller: `/home/ubuntu/atelyam`.
@@ -119,7 +141,7 @@ Sunucu diskinde son kontrolde 774 MB boş alan vardı. Yeni büyük arşivler ol
 - Canlı panel: http://216.250.11.255:7000/#analytics. Mağaza, ürün, ürün kategorisi ve işletme türü ziyaretleri; tarih aralığı, günlük grafik, arama ve sıralama eklendi.
 - Misafirler rastgele uygulama kurulum kimliğiyle sayılır. Toplam ziyaret, farklı ziyaretçi, misafir ziyaretçi ve giriş yapan hesap ayrı gösterilir. Tekrar açılış sayılır; ağ tekrarları sayıyı artırmaz.
 - 0020/0021 eklemeli geçişleri uygulandı. Eski kayıt kimlikleri korundu; yerel veritabanı sunucunun üzerine yüklenmedi. Kullanıcı/parola/görsel kayıtları silinmedi.
-- Son paket: `atelyam-visits-20261129T081454Z`. Sunucu yedeği: `/home/ubuntu/atelyam-backups/visit-analytics-20261129T081454Z`. Mac yedeği: `output/deploy/production-visits-backup-20261129T081454Z`. Ayrıntılar: `deploy/VISIT-ANALYTICS.md`.
+- Son paket: `atelyam-visits-20261129T081454Z`. Sunucu yedeği: `/home/ubuntu/atelyam-backups/visit-analytics-20261129T081454Z`. Mac yedeği: `.local/output/deploy/production-visits-backup-20261129T081454Z`. Ayrıntılar: `backend/deploy/VISIT-ANALYTICS.md`.
 - Fiziksel Android'deki giriş yapılmamış müşteri uygulamasından 5 gerçek ekran ziyareti gönderildi; canlı admin API 1 farklı ziyaretçi, 1 misafir ve 0 hesap döndürdü. Aynı ürünün iki açılışı 2 ziyaret / 1 ziyaretçi olarak doğrulandı.
-- Android müşteri uygulamasına debug test derlemesi yüklendi. Release imza yapılandırması (`app/android/key.properties`) mevcut değil; mağaza yayını yapılmadı. Android OTP uygulamasının release kurulumu ve izleme servisi korundu.
+- Android müşteri uygulamasına debug test derlemesi yüklendi. Release imza yapılandırması (`mobile/app/android/key.properties`) mevcut değil; mağaza yayını yapılmadı. Android OTP uygulamasının release kurulumu ve izleme servisi korundu.
 - Yeni analitik geçmişi güncel uygulamayla başlar; eski görüntüleme sayaçları geçmiş tekil ziyaretçi olarak yorumlanmaz.

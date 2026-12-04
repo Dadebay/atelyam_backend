@@ -2,6 +2,7 @@
 media
 backend-go
 db
+deploy
 notifications/atelyam.json
 *.sql
 **/__pycache__

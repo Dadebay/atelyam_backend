@@ -7,10 +7,10 @@ import shutil
 import tarfile
 from datetime import datetime, timezone
 
-root = Path(__file__).resolve().parents[1]
+root = Path(__file__).resolve().parents[2]
 release_id = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
 name = 'atelyam-release-' + release_id
-target = root / 'output/deploy' / name
+target = root / '.local/output/deploy' / name
 target.mkdir(parents=True)
 
 def copy(source, destination):
@@ -23,14 +23,14 @@ for package in ('app', 'mobile', 'notifications'):
             continue
         copy(source, target / 'backend' / source.relative_to(root / 'backend'))
 copy(root / 'backend/manage.py', target / 'backend/manage.py')
-copy(root / 'output/deploy/build/bin/atelyam-api', target / 'bin/atelyam-api')
-shutil.copytree(root / 'admin-panel/dist', target / 'admin')
+copy(root / '.local/output/deploy/build/bin/atelyam-api', target / 'bin/atelyam-api')
+shutil.copytree(root / 'admin/dist', target / 'admin')
 shutil.copytree(root / 'backend/db/migrations', target / 'sql')
-manifest = root / 'deploy/category-images.json'
+manifest = root / 'backend/deploy/category-images.json'
 copy(manifest, target / 'category-images.json')
 for relative in json.loads(manifest.read_text()).values():
     copy(root / 'backend/media' / relative, target / 'media' / relative)
-for source in (root / 'deploy').iterdir():
+for source in (root / 'backend/deploy').iterdir():
     if source.is_file() and source.name != 'build_release.py':
         copy(source, target / source.name)
 (target / 'RELEASE_ID').write_text(release_id + '\n')

@@ -94,7 +94,9 @@ func (s *server) resendOTP(w http.ResponseWriter, r *http.Request, actor adminUs
 		fail(w, http.StatusInternalServerError, "Could not queue OTP")
 		return
 	}
-	if _, err := tx.Exec(ctx, `UPDATE `+table+` SET send=false WHERE id=$1`, id); err != nil {
+	// An explicit resend starts a new dispatch window. Otherwise the dashboard
+	// hides an older OTP and syncOTPJobs cancels its pending job as expired.
+	if _, err := tx.Exec(ctx, `UPDATE `+table+` SET send=false,created=now() WHERE id=$1`, id); err != nil {
 		fail(w, http.StatusInternalServerError, "Could not queue OTP")
 		return
 	}

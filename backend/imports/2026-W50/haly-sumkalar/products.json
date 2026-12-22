@@ -1,0 +1,62 @@
+{
+  "week_start": "2026-12-07",
+  "observed_at": "2026-12-11",
+  "category": {
+    "name": "Haly sumkalar",
+    "name_en": "Turkmen Carpet Bags",
+    "name_ru": "Туркменские ковровые сумки",
+    "name_tr": "Türkmen halı çantaları"
+  },
+  "items": [
+    {
+      "id": "4456221169",
+      "name": "Seçekli ýüň haly sumkasy",
+      "price": "250.00",
+      "source": "https://tmcars.info/others/4456221169/haly-sumka",
+      "image_url": "https://media.tapgo.biz/tmcars-images/thumbnail/2026/11/30/16/19/84f3fc95-c319-44a1-90f9-145eecbd597a.webp",
+      "description": "TMCARS-daky çeşme beýany: elde dokalan haly sumkalar, seçekli ýüň ýüpler; Bäherden. Ilan bahasy 250 TMT, beýanda modeller üçin 200–400 TMT aralygy hem görkezilýär. Anyk bahany we elýeterliligi satyjy bilen tassyklaň.",
+      "image_sha256": "d36c49634f1b87c8e32ac82786f6169783d6a32343ce37fa5420074edd7d4d4b",
+      "raw_image_path": "raw/4456221169.jpg"
+    },
+    {
+      "id": "4465235992",
+      "name": "Elde dokalan haly sumkasy 30×20 sm",
+      "price": "480.00",
+      "source": "https://tmcars.info/others/4465235992/haly-sumka",
+      "image_url": "https://media.tapgo.biz/tmcars-images/thumbnail/2026/12/10/21/30/5fa60eb2-5184-4389-8666-c2d64e9c453b.webp",
+      "description": "TMCARS ilan beýany: täze dokalan el haly sumkasy, ölçegi 30×20 sm; Aşgabat, Gurtly. Ilan bahasy 480 TMT. Elýeterliligi we bahany satyjy bilen tassyklaň.",
+      "image_sha256": "f3ac5a128b080f471fd295e3bae44b5664c005f1c84156ecf46bc75dbe3a1dc1",
+      "raw_image_path": "raw/4465235992.jpg"
+    },
+    {
+      "id": "4458432220",
+      "name": "Inçe dokalan haly sumkasy — sargyt boýunça",
+      "price": "500.00",
+      "source": "https://tmcars.info/others/4458432220/haly-sumka",
+      "image_url": "https://media.tapgo.biz/tmcars-images/thumbnail/2026/12/03/12/49/5b2c3f06-bd9b-455a-a1d4-3ae598428aa2.webp",
+      "description": "TMCARS ilan beýany: inçe, arassa dokalan haly sumkasy; Bäherden. Sargyt boýunça taýýarlanylýandygy görkezilen. Ilan bahasy 500 TMT; sargyt möhletini we soňky bahany satyjy bilen tassyklaň.",
+      "image_sha256": "a762d6c803952bf6e4c61c8bbb9228171f340960da203f9c605d7fcf0d4d89c7",
+      "raw_image_path": "raw/4458432220.jpg"
+    },
+    {
+      "id": "4457927248",
+      "name": "Saçak görnüşli el haly sumkasy 35×28 sm",
+      "price": "380.00",
+      "source": "https://tmcars.info/others/4457927248/sacak-sumka",
+      "image_url": "https://media.tapgo.biz/tmcars-images/thumbnail/2026/12/02/21/12/0efbbddd-d575-4bcf-9959-bdc86a615e61.webp",
+      "description": "TMCARS ilan beýany: inçe dokalan el haly sumkasy, ölçegi 35×28 sm; Bäherden. Çeşmede taýýar diýlip görkezilen, ilan bahasy 380 TMT. Elýeterliligi we bahany satyjy bilen tassyklaň.",
+      "image_sha256": "cd96305bb999d3d1854b833e6e9687bf7e617864adc4d4c3c6a307ee140b9eb1",
+      "raw_image_path": "raw/4457927248.jpg"
+    },
+    {
+      "id": "4441980207",
+      "name": "Gyzylarbatda dokalan haly sumkasy 30×50 sm",
+      "price": "600.00",
+      "source": "https://tmcars.info/others/4441980207/haly-sumka",
+      "image_url": "https://media.tapgo.biz/tmcars-images/thumbnail/2026/11/12/15/50/f86541ec-d922-422f-8c70-7b2f9b901780.webp",
+      "description": "TMCARS ilan beýanynda Gyzylarbatda dokalandygy we ölçegi 30×50 sm diýilýär; Turkmenbaşyda ýerleşýär. Ilan bahasy 600 TMT. Çeşme iki hepde töweregi öňünden indekslenen, şonuň üçin satyjy bilen häzirki elýeterliligini we bahany tassyklaň.",
+      "image_sha256": "a7a1f76da8b22f85a97029a267c099d6abe7cb8bc8e93dcbf0dbaa4ea6fd5bcc",
+      "raw_image_path": "raw/4441980207.webp"
+    }
+  ]
+}

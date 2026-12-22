@@ -1,0 +1,152 @@
+{
+  "week_start": "2026-12-07",
+  "observed_at": "2026-12-11",
+  "category": {
+    "name": "Haly sumkalar",
+    "name_en": "Turkmen Carpet Bags",
+    "name_ru": "Туркменские ковровые сумки",
+    "name_tr": "Türkmen halı çantaları"
+  },
+  "items": [
+    {
+      "id": "4465809147",
+      "name": "Haly sumkasy 20×30 sm",
+      "price": "450.00",
+      "source": "https://tmcars.info/others/4465809147/haly-sumka",
+      "description": "TMCARS ilan beýany: 20×30 sm haly sumkasy, birnäçe reňk saýlawy we eltip bermek görkezilen; Aşgabat. Ilan bahasy 450 TMT. Elýeterliligini we bahany çeşmedäki satyjy bilen tassyklaň.",
+      "raw_image_path": "raw/4465809147.img",
+      "image_sha256": "4c62cc28493645a1eeb305dc4b0fc55065099e6b587baa490b6755d0d3b108ec",
+      "webp_dimensions": [
+        536,
+        950
+      ],
+      "webp_bytes": 58166
+    },
+    {
+      "id": "4465608627",
+      "name": "Täze el haly sumkasy",
+      "price": "400.00",
+      "source": "https://tmcars.info/others/4465608627/el-haly-sumka",
+      "description": "TMCARS-da täze el haly sumkasy hökmünde görkezilen; Aşgabat. Ilan bahasy 400 TMT. Elýeterliligini we bahany çeşmedäki satyjy bilen tassyklaň.",
+      "raw_image_path": "raw/4465608627.img",
+      "image_sha256": "d60e421f67c27ed37430d1a54e7af08ee821141aa7b8aa12b9aacc9f0329dd5d",
+      "webp_dimensions": [
+        366,
+        650
+      ],
+      "webp_bytes": 45004
+    },
+    {
+      "id": "4464174413",
+      "name": "Seçeklik haly sumkasy 28×18 sm",
+      "price": "330.00",
+      "source": "https://tmcars.info/others/4464174413/haly-sumka",
+      "description": "TMCARS beýany: seçeklikden dokalan haly sumkasy, ölçegi 28×18 sm, täze; Ahal welaýaty. Haly önümlerini tikmek hyzmaty hem görkezilen. Ilan bahasy 330 TMT.",
+      "raw_image_path": "raw/4464174413.img",
+      "image_sha256": "2bff9ae67f77882cbfa08fe8d74f6ae6c8e47b248bd5d940979daa6dfc0f5b71",
+      "webp_dimensions": [
+        366,
+        650
+      ],
+      "webp_bytes": 51212
+    },
+    {
+      "id": "4432626838",
+      "name": "Elde dokalan haly sumkasy — Bäherden",
+      "price": "450.00",
+      "source": "https://tmcars.info/others/4432626838/sumka",
+      "description": "TMCARS ilan beýanynda Bäherdende elde dokalan sumka diýilýär; ilan bahasy 450 TMT. Elýeterliligini we bahany çeşmedäki satyjy bilen tassyklaň.",
+      "raw_image_path": "raw/4432626838.img",
+      "image_sha256": "64b138b82610f792f825c59b22527629e880b152f23606c5f0b6ac32e92583ba",
+      "webp_dimensions": [
+        534,
+        950
+      ],
+      "webp_bytes": 103308
+    },
+    {
+      "id": "4442863286",
+      "name": "Nepis dokalan haly sumkasy",
+      "price": "500.00",
+      "source": "https://tmcars.info/others/4442863286/haly-sumka",
+      "description": "TMCARS beýany: täze, ulanylmadyk, nepis dokalan haly sumkasy; Aşgabat. Ilan bahasy 500 TMT. Häzirki elýeterliligini satyjy bilen tassyklaň.",
+      "raw_image_path": "raw/4442863286.img",
+      "image_sha256": "a13b49fb9c92645f21b9bbe45b251ef7fe6cc0c659ea987fd38de1479f69e0cd",
+      "webp_dimensions": [
+        950,
+        650
+      ],
+      "webp_bytes": 94808
+    },
+    {
+      "id": "4446270548",
+      "name": "Seçekden inçe dokalan haly sumkasy",
+      "price": "500.00",
+      "source": "https://tmcars.info/others/4446270548/haly-sumka",
+      "description": "TMCARS beýany: seçekden inçe dokalan haly sumkasy; Bäherden. Ilan bahasy 500 TMT. Ölçegini, elýeterliligini we bahany satyjy bilen tassyklaň.",
+      "raw_image_path": "raw/4446270548.img",
+      "image_sha256": "fc977d9bc4359b5acbc70cd230f202d80791d6402a1b787e6c7edba25b06f1e6",
+      "webp_dimensions": [
+        488,
+        650
+      ],
+      "webp_bytes": 65424
+    },
+    {
+      "id": "4442756060",
+      "name": "Seçekden dokalan haly sumkasy 30×20 sm",
+      "price": "540.00",
+      "source": "https://tmcars.info/others/4442756060/haly-sumka",
+      "description": "TMCARS beýany: seçekden dokalan el haly sumkasy, ölçegi 30×20 sm; Aşgabat, Gurtly. Ilan bahasy 540 TMT. Elýeterliligini we bahany çeşmedäki satyjy bilen tassyklaň.",
+      "raw_image_path": "raw/4442756060.img",
+      "image_sha256": "123e16eab63e3fab157e2e43a62b9e7e0be256de6f72fa108df38c6c5d7d04fd",
+      "webp_dimensions": [
+        366,
+        650
+      ],
+      "webp_bytes": 29266
+    },
+    {
+      "id": "4450199808",
+      "name": "Täze kakma sumka",
+      "price": "250.00",
+      "source": "https://tmcars.info/others/4450199808/kakma-sumka",
+      "description": "TMCARS beýany: täze, gowy dokalan kakma sumka; Balkanabat. Ilan bahasy 250 TMT, Balkanabada eltip bermek görkezilen.",
+      "raw_image_path": "raw/4450199808.img",
+      "image_sha256": "fc08947a9dc1f423793172cc5a74431091e988c3739a118131b8c122ae67947f",
+      "webp_dimensions": [
+        428,
+        950
+      ],
+      "webp_bytes": 45692
+    },
+    {
+      "id": "4448032799",
+      "name": "Täze elde dokalan haly sumkasy",
+      "price": "400.00",
+      "source": "https://tmcars.info/others/4448032799/sumka",
+      "description": "TMCARS beýany: täze elde dokalan haly sumkasy; Aşgabat. Ilan bahasy 400 TMT. Elýeterliligini we bahany çeşmedäki satyjy bilen tassyklaň.",
+      "raw_image_path": "raw/4448032799.img",
+      "image_sha256": "efd7392a4ea7d28e8717a80bed14943f3f63cf3f829916d1b63bd35bf499dc25",
+      "webp_dimensions": [
+        713,
+        950
+      ],
+      "webp_bytes": 58020
+    },
+    {
+      "id": "4464773703",
+      "name": "Ýüpek haly we deri sumka",
+      "price": "2500.00",
+      "source": "https://tmcars.info/others/4464773703/yupek-we-deri-sumka",
+      "description": "TMCARS beýany: birinji sort, iki taraplaýyn elde dokalan ýüpek haly we deri birleşdirilip ýasalan sumka; Aşgabat. Ilan bahasy 2,500 TMT. Material baradaky beýany satyjynyň maglumatydyr; bahany we elýeterliligi tassyklaň.",
+      "raw_image_path": "raw/4464773703.img",
+      "image_sha256": "a62b75ef1a309023d55a0da962c9543c4fce272556e030784cbd96a9813c95d3",
+      "webp_dimensions": [
+        489,
+        650
+      ],
+      "webp_bytes": 141514
+    }
+  ]
+}

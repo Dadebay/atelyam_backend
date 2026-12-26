@@ -13,7 +13,8 @@ from django.conf import settings
 from django.db import connection
 from django.db.migrations.executor import MigrationExecutor
 
-command, destination = sys.argv[1:]
+command, destination, *migration_names = sys.argv[1:]
+migration_names = migration_names or ['0020_visit_event', '0021_visit_guests']
 destination = Path(destination)
 tables = ('auth_user', 'mobile_account', 'mobile_product', 'mobile_categoryuser', 'mobile_categorytitle', 'mobile_hashtags', 'mobile_visitevent')
 
@@ -41,8 +42,8 @@ if command == 'backup':
     print('Fresh database backup verified. Existing records:', {key: len(value) for key, value in before.items()})
 elif command == 'migrate':
     executor = MigrationExecutor(connection)
-    target = [('mobile', '0021_visit_guests')]
-    allowed = {('mobile', '0020_visit_event'), ('mobile', '0021_visit_guests')}
+    target = [('mobile', migration_names[-1])]
+    allowed = {('mobile', name) for name in migration_names}
     plan = executor.migration_plan(target)
     if any(backwards or (migration.app_label, migration.name) not in allowed for migration, backwards in plan):
         raise SystemExit('Unexpected pending migration; deployment stopped without applying it.')
@@ -52,7 +53,7 @@ elif command == 'migrate':
     for table in tables:
         if not set(before[table]).issubset(after[table]):
             raise SystemExit('Record preservation check failed: ' + table)
-    result = 'PASS: all previous user, account, product, business and category IDs remain. Only additive visit analytics migrations were applied.\n'
+    result = 'PASS: all previous user, account, product, business and category IDs remain. Applied only: ' + ', '.join(migration_names) + '.\n'
     (destination / 'preservation-result.txt').write_text(result)
     print(result.strip())
 else:

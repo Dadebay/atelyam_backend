@@ -19,6 +19,7 @@ from rest_framework.views import APIView
 from rest_framework_simplejwt.tokens import RefreshToken
 
 from mobile.discovery_feed import discovery_seed, ordered_discovery_ids
+from mobile.view_milestones import notify_view_milestone
 from mobile.models import Account, AppSession, ProductInteraction, Otps, CategoryTitle, CategoryUser, Product, Banners, Hashtags, AboutUs, Images, \
     LimitOfProducts, Devices, Phones, Uzotps, Clients, Orders, Razmer, Values, Expenses
 from mobile.serializer import OtpSerializer, CategoryTitleSerial, CategoryUserSerializer, ProductSerializer, \
@@ -456,6 +457,9 @@ def updateBusiness(request):
         mod.website = website
         mod.lat = lat
         mod.long = long
+        # A corrected application goes back to review; it never goes live by itself.
+        if mod.status == 'inactive':
+            mod.status = 'pending'
         mod.save()
         serial = CategoryUserSerializer(mod, many=False).data
         return Response(serial)
@@ -561,6 +565,7 @@ def product(request, id):
                 ved.save()
                 mod.viewcount = int(mod.viewcount) + 1
                 mod.save()
+                notify_view_milestone(mod.user)
         serial = ProductSerializer(mod, many=False).data
         return Response(serial)
     else:

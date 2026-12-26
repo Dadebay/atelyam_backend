@@ -20,6 +20,10 @@ type Selection = { kind: 'product'; item: Product } | { kind: 'business'; item: 
 type ProductState = 'pending' | 'approved' | 'rejected' | 'all'
 type BusinessState = 'pending' | 'active' | 'inactive' | 'all'
 
+// Sent to app users, so it is Turkmen like the app's other notifications.
+const REJECT_TITLE = 'Biznes ýüz tutmaňyz ret edildi.'
+const rejectBody = (reason: string) => `Sebäbi: ${reason}\nBiznes maglumatlaryňyzy düzediň, soň täzeden barlarys.`
+
 function initials(value: string) {
   return value.trim().split(/\s+/).slice(0, 2).map((part) => part[0]?.toUpperCase()).join('') || 'A'
 }
@@ -154,11 +158,12 @@ function Nav({ section, choose, close, superuser, otpPendingCount, counts }: { s
   </nav>
 }
 
-function Detail({ selection, onClose, onApprove, onReject, onModerateProduct, approving, superuser }: { selection: Selection; onClose: () => void; onApprove: () => void; onReject: () => void; onModerateProduct: (id: number, action: 'approve' | 'reject') => void; approving: boolean; superuser: boolean }) {
+function Detail({ selection, onClose, onApprove, onReject, onModerateProduct, approving, superuser }: { selection: Selection; onClose: () => void; onApprove: () => void; onReject: (reason?: string) => void; onModerateProduct: (id: number, action: 'approve' | 'reject') => void; approving: boolean; superuser: boolean }) {
   const { t, formatDate, formatDateTime, formatNumber } = useI18n()
   const [confirm, setConfirm] = useState(false)
   const [rejectConfirm, setRejectConfirm] = useState(false)
   const [productDecision, setProductDecision] = useState<'approve' | 'reject' | null>(null)
+  const [reason, setReason] = useState('')
   const product = selection.kind === 'product' ? selection.item : null
   const business = selection.kind === 'business' ? selection.item : null
   const businessId = business?.id
@@ -300,10 +305,15 @@ function Detail({ selection, onClose, onApprove, onReject, onModerateProduct, ap
           <p>{productDecision === 'reject' || (!activeProduct.pending && !activeProduct.rejected) ? t('productRejectEffect') : t('productApprovalEffect')}</p>
           {productDecision ? <div className="confirm-row"><button className="quiet-button" onClick={() => setProductDecision(null)}>{t('cancel')}</button><button className={productDecision === 'reject' ? 'danger-button' : 'primary-button'} disabled={approving} onClick={() => onModerateProduct(activeProduct.id, productDecision)}>{t(approving ? 'saving' : productDecision === 'reject' ? 'confirmReject' : 'confirmApprove')}</button></div> : <div className="confirm-row">{!activeProduct.rejected && <button className="danger-button" onClick={() => setProductDecision('reject')}>{t('reject')}</button>}{(activeProduct.pending || activeProduct.rejected) && <button className="primary-button" onClick={() => setProductDecision('approve')}>{t('approve')}</button>}</div>}
         </footer>}
-        {pending && superuser && !activeProduct && <footer className="business-modal-footer">
+        {pending && superuser && !activeProduct && (rejectConfirm ? <form className="business-modal-footer business-reject-form" onSubmit={(event) => { event.preventDefault(); onReject(reason.trim()) }}>
+          <label htmlFor="reject-reason">{t('rejectReason')}</label>
+          <textarea id="reject-reason" value={reason} maxLength={300} rows={3} required autoFocus disabled={approving} onChange={(event) => setReason(event.target.value)} />
+          <p>{account?.deviceCount === 0 ? t('rejectNoDevice') : t('rejectPreview', { message: `${REJECT_TITLE} ${rejectBody(reason.trim() || '…')}` })}</p>
+          <div className="confirm-row"><button type="button" className="quiet-button" disabled={approving} onClick={() => setRejectConfirm(false)}>{t('cancel')}</button><button type="submit" className="danger-button" disabled={approving || !reason.trim()}>{t(approving ? 'saving' : 'rejectAndNotify')}</button></div>
+        </form> : <footer className="business-modal-footer">
           <p>{t('businessApprovalEffect')}</p>
-          {confirm ? <div className="confirm-row"><button className="quiet-button" onClick={() => setConfirm(false)}>{t('cancel')}</button><button className="primary-button" disabled={approving} onClick={onApprove}>{t(approving ? 'saving' : 'confirmApprove')}<Check size={17} /></button></div> : <button className="primary-button" onClick={() => setConfirm(true)}>{t('approve')}<Check size={17} /></button>}
-        </footer>}
+          {confirm ? <div className="confirm-row"><button className="quiet-button" onClick={() => setConfirm(false)}>{t('cancel')}</button><button className="primary-button" disabled={approving} onClick={onApprove}>{t(approving ? 'saving' : 'confirmApprove')}<Check size={17} /></button></div> : <div className="confirm-row"><button className="danger-button" onClick={() => setRejectConfirm(true)}>{t('reject')}</button><button className="primary-button" onClick={() => setConfirm(true)}>{t('approve')}<Check size={17} /></button></div>}
+        </footer>)}
       </div>
     </div>
   }
@@ -346,7 +356,7 @@ function Detail({ selection, onClose, onApprove, onReject, onModerateProduct, ap
       </div>
       {superuser && <footer className="business-modal-footer">
         <p>{rejectConfirm || (!product.pending && !product.rejected) ? t('productRejectEffect') : t('productApprovalEffect')}</p>
-        {rejectConfirm ? <div className="confirm-row"><button className="quiet-button" onClick={() => setRejectConfirm(false)}>{t('cancel')}</button><button className="danger-button" disabled={approving} onClick={onReject}>{t(approving ? 'saving' : 'confirmReject')}</button></div> : confirm ? <div className="confirm-row"><button className="quiet-button" onClick={() => setConfirm(false)}>{t('cancel')}</button><button className="primary-button" disabled={approving} onClick={onApprove}>{t(approving ? 'saving' : 'confirmApprove')}<Check size={17} /></button></div> : <div className="confirm-row">{!product.rejected && <button className="danger-button" onClick={() => setRejectConfirm(true)}>{t('reject')}</button>}{(product.pending || product.rejected) && <button className="primary-button" onClick={() => setConfirm(true)}>{t('approve')}<Check size={17} /></button>}</div>}
+        {rejectConfirm ? <div className="confirm-row"><button className="quiet-button" onClick={() => setRejectConfirm(false)}>{t('cancel')}</button><button className="danger-button" disabled={approving} onClick={() => onReject()}>{t(approving ? 'saving' : 'confirmReject')}</button></div> : confirm ? <div className="confirm-row"><button className="quiet-button" onClick={() => setConfirm(false)}>{t('cancel')}</button><button className="primary-button" disabled={approving} onClick={onApprove}>{t(approving ? 'saving' : 'confirmApprove')}<Check size={17} /></button></div> : <div className="confirm-row">{!product.rejected && <button className="danger-button" onClick={() => setRejectConfirm(true)}>{t('reject')}</button>}{(product.pending || product.rejected) && <button className="primary-button" onClick={() => setConfirm(true)}>{t('approve')}<Check size={17} /></button>}</div>}
       </footer>}
     </div>
   </div>
@@ -374,6 +384,7 @@ export default function App() {
   const [loading, setLoading] = useState(false)
   const [working, setWorking] = useState(false)
   const [error, setError] = useState('')
+  const [notice, setNotice] = useState('')
   const [search, setSearch] = useState('')
   const [businessSearch, setBusinessSearch] = useState('')
   const [businessQuery, setBusinessQuery] = useState('')
@@ -440,7 +451,29 @@ export default function App() {
     }
   }
   function approve() { if (selection) void moderate(selection.kind, selection.item.id, 'approve') }
-  function reject() { if (selection?.kind === 'product') void moderate('product', selection.item.id, 'reject') }
+  async function rejectBusiness(id: number, reason: string) {
+    setWorking(true)
+    setError('')
+    setNotice('')
+    try {
+      const { ownerId } = await request<{ ownerId: number }>(`/businesses/${id}/reject`, { method: 'POST', body: JSON.stringify({ reason }) })
+      const push = await request<{ sent: number }>(`/users/${ownerId}/push`, {
+        method: 'POST', body: JSON.stringify({ requestId: crypto.randomUUID(), title: REJECT_TITLE, body: rejectBody(reason) }),
+      }).catch(() => ({ sent: 0 }))
+      setSelection(null)
+      await refresh()
+      if (push.sent) setNotice(t('rejectNotified'))
+      else setError(t('rejectNotNotified'))
+    } catch {
+      setError(t('approvalError'))
+    } finally {
+      setWorking(false)
+    }
+  }
+  function reject(reason?: string) {
+    if (selection?.kind === 'product') void moderate('product', selection.item.id, 'reject')
+    else if (selection && reason) void rejectBusiness(selection.item.id, reason)
+  }
   function moderateBusinessProduct(id: number, action: 'approve' | 'reject') { void moderate('product', id, action) }
 
   async function logout() {
@@ -476,6 +509,7 @@ export default function App() {
     <main className="workspace">
       <header className="topbar"><div className="topbar-left"><button className="mobile-menu icon-button" onClick={() => setMenuOpen(true)} aria-label={t('openMenu')}><Menu size={22} /></button><span>Atelýam Studio</span><ChevronRight size={15} /><strong>{t(section === 'otps' ? 'otpCodes' : section)}</strong></div><div className="topbar-right"><span className="today">{formatToday(new Date())}</span></div></header>
       {error && <div className="banner-error" role="alert">{error}<button onClick={() => setError('')} aria-label={t('close')}><X size={16} /></button></div>}
+      {notice && <div className="banner-error banner-notice" role="status">{notice}<button onClick={() => setNotice('')} aria-label={t('close')}><X size={16} /></button></div>}
 
       {section === 'analytics' && <VisitAnalyticsPage />}
       {section === 'overview' && <div className="page overview-page overview-v2">
@@ -508,7 +542,7 @@ export default function App() {
             <div className="activity-timeline">{group.items.map((item) => {
               const kind = item.targetKind === 'admin_account' ? 'password' : item.action === 'reject' ? 'reject' : 'approve'
               const Icon = kind === 'password' ? KeyRound : kind === 'reject' ? X : Check
-              const label = kind === 'password' ? t('adminPasswordEvent', { id: item.targetId }) : t(kind === 'reject' ? 'rejectedEvent' : 'approvedEvent', { kind: t(item.targetKind === 'product' ? 'product' : 'business'), id: item.targetId })
+              const label = kind === 'password' ? t(item.action === 'remove' ? 'adminRemovedEvent' : 'adminPasswordEvent', { id: item.targetId }) : t(kind === 'reject' ? 'rejectedEvent' : 'approvedEvent', { kind: t(item.targetKind === 'product' ? 'product' : 'business'), id: item.targetId })
               return <article key={item.id} className={`activity-event activity-${kind}`}>
                 <span className="activity-event-icon"><Icon size={18} strokeWidth={2.2} /></span>
                 <div className="activity-event-main"><strong>{label}</strong><span className="activity-event-actor"><span className="activity-actor-avatar">{initials(item.actor)}</span>{item.actor}</span></div>

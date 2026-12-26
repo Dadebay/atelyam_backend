@@ -18,6 +18,8 @@ class Account(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE)
     user_name = models.CharField(max_length=255)
     created = models.DateTimeField(auto_now_add=True)
+    # Highest total-view milestone the owner was already told about.
+    view_milestone = models.PositiveIntegerField(default=0, db_default=0)
 
     def __str__(self):
         return self.user.username

@@ -126,11 +126,7 @@ func TestSyncOTPJobsRollsBack(t *testing.T) {
 	}
 	var missing int
 	if err := tx.QueryRow(ctx, `SELECT COUNT(*) FROM (
-		SELECT 'TM'::text AS region,id FROM mobile_otps
-		WHERE NOT send AND NOT validate AND phone ~ '^[0-9]{8}$' AND created>now()-interval '10 minutes'
-		UNION ALL
-		SELECT 'UZ'::text AS region,id FROM mobile_uzotps
-		WHERE NOT send AND NOT validate AND phone ~ '^[0-9]{9}$' AND created>now()-interval '10 minutes'
+		SELECT region,id FROM `+pendingOTPs+` p
 	) source LEFT JOIN atelyam_sms_jobs job
 	ON job.kind='otp' AND job.region=source.region AND job.source_id=source.id
 	WHERE job.id IS NULL`).Scan(&missing); err != nil {

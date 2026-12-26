@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react'
-import { Calendar, Check, Clock3, Eye, EyeOff, KeyRound, Mail, MonitorSmartphone, ShieldCheck, Users } from 'lucide-react'
+import { Calendar, Check, Clock3, Eye, EyeOff, KeyRound, Mail, MonitorSmartphone, ShieldCheck, Trash2, Users } from 'lucide-react'
 import { request, type AdminAccount, type AdminUser } from './api'
 import { useI18n } from './i18n'
 import './admin-accounts.css'
@@ -16,6 +16,9 @@ export function AdminAccountsPage({ currentUser, onSignedOut }: { currentUser: A
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [success, setSuccess] = useState('')
+  const [confirmRemove, setConfirmRemove] = useState(false)
+  const [removeError, setRemoveError] = useState('')
+  const [removed, setRemoved] = useState('')
   const [showPasswords, setShowPasswords] = useState(false)
 
   async function load() {
@@ -41,6 +44,25 @@ export function AdminAccountsPage({ currentUser, onSignedOut }: { currentUser: A
     setConfirmPassword('')
     setError('')
     setSuccess('')
+    setConfirmRemove(false)
+    setRemoveError('')
+    setRemoved('')
+  }
+
+  async function removeAccount(account: AdminAccount) {
+    setBusy(true)
+    setRemoveError('')
+    try {
+      await request(`/admin-accounts/${account.id}`, { method: 'DELETE' })
+      choose(currentUser.id)
+      setAccounts((items) => items.filter((item) => item.id !== account.id))
+      setRemoved(t('adminRemoved', { name: account.username }))
+    } catch (cause) {
+      const message = cause instanceof Error ? cause.message : ''
+      setRemoveError(t(message.includes('SMS device') ? 'adminRemoveDevice' : 'adminRemoveError'))
+    } finally {
+      setBusy(false)
+    }
   }
 
   async function changePassword(event: FormEvent) {
@@ -92,6 +114,7 @@ export function AdminAccountsPage({ currentUser, onSignedOut }: { currentUser: A
     </div>
     <div className="aa-body">
     {loadError && <p className="admin-account-error" role="alert">{loadError}</p>}
+    {removed && <p className="admin-account-success" role="status"><Check size={16} />{removed}</p>}
     {loading ? <p>{t('loading')}</p> : <div className="admin-accounts-layout">
       <section className="admin-accounts-list" aria-label={t('adminAccounts')}>
         {accounts.map((account) => <button type="button" key={account.id} className={`admin-account-row ${selected?.id === account.id ? 'selected' : ''}`} onClick={() => choose(account.id)} aria-pressed={selected?.id === account.id}>
@@ -119,6 +142,14 @@ export function AdminAccountsPage({ currentUser, onSignedOut }: { currentUser: A
           {success && <p className="admin-account-success" role="status"><Check size={16} />{success}</p>}
           <button className="primary-button" type="submit" disabled={busy || !selected.active}>{t(busy ? 'saving' : 'adminSavePassword')}</button>
         </form>
+        {currentUser.superuser && selected.id !== currentUser.id && <div className="admin-remove">
+          <p>{t(confirmRemove ? 'adminRemoveConfirm' : 'adminRemoveHint', { name: selected.username })}</p>
+          {removeError && <p className="admin-account-error" role="alert">{removeError}</p>}
+          <div>
+            {confirmRemove && <button type="button" className="quiet-button" onClick={() => setConfirmRemove(false)} disabled={busy}>{t('cancel')}</button>}
+            <button type="button" className="danger-button" onClick={() => confirmRemove ? void removeAccount(selected) : setConfirmRemove(true)} disabled={busy}><Trash2 size={15} />{t(confirmRemove ? 'adminRemoveYes' : 'adminRemove')}</button>
+          </div>
+        </div>}
       </section>}
     </div>}
     </div>

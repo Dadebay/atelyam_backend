@@ -54,10 +54,9 @@ func (s *server) smsDashboard(w http.ResponseWriter, r *http.Request, _ adminUse
 	defer cancel()
 	var pendingOTP, olderOTP, eligibleUsers, used int
 	err := s.db.QueryRow(ctx, `SELECT
-		(SELECT COUNT(*) FROM mobile_otps WHERE NOT send AND NOT validate AND phone ~ '^[0-9]{8}$' AND created > now()-interval '10 minutes')
-		+ (SELECT COUNT(*) FROM mobile_uzotps WHERE NOT send AND NOT validate AND phone ~ '^[0-9]{9}$' AND created > now()-interval '10 minutes'),
-		(SELECT COUNT(*) FROM mobile_otps WHERE NOT send AND NOT validate AND phone ~ '^[0-9]{8}$' AND created <= now()-interval '10 minutes')
-		+ (SELECT COUNT(*) FROM mobile_uzotps WHERE NOT send AND NOT validate AND phone ~ '^[0-9]{9}$' AND created <= now()-interval '10 minutes')`).Scan(&pendingOTP, &olderOTP)
+		(SELECT COUNT(*) FROM `+pendingOTPs+` p),
+		(SELECT COUNT(*) FROM mobile_otps WHERE NOT send AND NOT validate AND phone ~ '^[0-9]{8}$' AND created <= now()-interval '1 day')
+		+ (SELECT COUNT(*) FROM mobile_uzotps WHERE NOT send AND NOT validate AND phone ~ '^[0-9]{9}$' AND created <= now()-interval '1 day')`).Scan(&pendingOTP, &olderOTP)
 	if err == nil {
 		err = s.db.QueryRow(ctx, `SELECT COUNT(DISTINCT CASE WHEN length(username)=8 THEN '+993'||username ELSE '+998'||username END)
 			FROM auth_user WHERE is_active AND NOT is_staff AND username ~ '^[0-9]{8,9}$'`).Scan(&eligibleUsers)
@@ -291,27 +290,39 @@ func (s *server) smsCampaignState(w http.ResponseWriter, r *http.Request, _ admi
 	writeJSON(w, 200, item)
 }
 
+// pendingOTPs is the newest code of each phone from the last day that still has
+// to be sent. Failed and uncertain ones come back 5, 10, 15 and 20 minutes after
+// each try; after five tries they wait for a manual resend.
+const pendingOTPs = `(
+	SELECT * FROM (
+		SELECT DISTINCT ON (region,phone) * FROM (
+			SELECT 'TM'::text AS region,id,phone,otp,created,send,validate FROM mobile_otps
+			WHERE phone ~ '^[0-9]{8}$' AND created>now()-interval '1 day'
+			UNION ALL
+			SELECT 'UZ',id,phone,otp,created,send,validate FROM mobile_uzotps
+			WHERE phone ~ '^[0-9]{9}$' AND created>now()-interval '1 day'
+		) codes ORDER BY region,phone,created DESC,id DESC
+	) latest WHERE NOT send AND NOT validate AND NOT EXISTS(
+		SELECT 1 FROM atelyam_sms_jobs done WHERE done.kind='otp' AND done.region=latest.region
+		AND done.source_id=latest.id AND (done.state='sent' OR (done.state IN ('failed','unknown') AND (
+			SELECT COUNT(*)>=5 OR done.finished_at>now()-COUNT(*)*interval '5 minutes'
+			FROM atelyam_sms_attempts a WHERE a.job_id=done.id)))))`
+
 func syncOTPJobs(ctx context.Context, tx pgx.Tx) error {
 	// A newly generated OTP has a new source row. Pending jobs for old or
 	// already sent codes are cancelled before any lease is issued.
 	_, err := tx.Exec(ctx, `UPDATE atelyam_sms_jobs j SET state='cancelled',finished_at=now()
-		WHERE j.kind='otp' AND j.state='pending' AND (
-			(j.region='TM' AND NOT EXISTS(SELECT 1 FROM mobile_otps o WHERE o.id=j.source_id AND NOT o.send AND NOT o.validate AND o.created>now()-interval '10 minutes')) OR
-			(j.region='UZ' AND NOT EXISTS(SELECT 1 FROM mobile_uzotps o WHERE o.id=j.source_id AND NOT o.send AND NOT o.validate AND o.created>now()-interval '10 minutes')))`)
+		WHERE j.kind='otp' AND j.state='pending'
+		AND NOT EXISTS(SELECT 1 FROM `+pendingOTPs+` p WHERE p.region=j.region AND p.id=j.source_id)`)
 	if err != nil {
 		return err
 	}
 	_, err = tx.Exec(ctx, `INSERT INTO atelyam_sms_jobs(kind,region,source_id,phone,message)
-		SELECT 'otp','TM',id,'+993'||phone,'ATELYAM kodunuz: '||otp
-		FROM mobile_otps WHERE NOT send AND NOT validate AND phone ~ '^[0-9]{8}$' AND created>now()-interval '10 minutes'
-		ON CONFLICT (kind,region,source_id) DO NOTHING`)
-	if err != nil {
-		return err
-	}
-	_, err = tx.Exec(ctx, `INSERT INTO atelyam_sms_jobs(kind,region,source_id,phone,message)
-		SELECT 'otp','UZ',id,'+998'||phone,'ATELYAM kodunuz: '||otp
-		FROM mobile_uzotps WHERE NOT send AND NOT validate AND phone ~ '^[0-9]{9}$' AND created>now()-interval '10 minutes'
-		ON CONFLICT (kind,region,source_id) DO NOTHING`)
+		SELECT 'otp',region,id,CASE region WHEN 'TM' THEN '+993' ELSE '+998' END||phone,'ATELYAM kodunuz: '||otp
+		FROM `+pendingOTPs+` p ORDER BY created
+		ON CONFLICT (kind,region,source_id) DO UPDATE SET state='pending',finished_at=NULL,
+			lease_hash=NULL,lease_until=NULL,error_code=NULL
+		WHERE atelyam_sms_jobs.state IN ('cancelled','failed','unknown')`)
 	return err
 }
 

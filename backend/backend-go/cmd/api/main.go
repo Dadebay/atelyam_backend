@@ -79,6 +79,7 @@ func main() {
 			s.recoverBroadcasts()
 		}
 	}()
+	go s.runOTPReminders()
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /health", s.health)
 	mux.HandleFunc("POST /api/admin/login", s.login)
@@ -86,6 +87,7 @@ func main() {
 	mux.HandleFunc("GET /api/admin/me", s.withAdmin(s.me, false))
 	mux.HandleFunc("GET /api/admin/admin-accounts", s.withAdmin(s.adminAccounts, false))
 	mux.HandleFunc("POST /api/admin/admin-accounts/{id}/password", s.withAdmin(s.changeAdminPassword, false))
+	mux.HandleFunc("DELETE /api/admin/admin-accounts/{id}", s.withAdmin(s.removeAdminAccount, true))
 	mux.HandleFunc("GET /api/admin/overview", s.withAdmin(s.overview, false))
 	mux.HandleFunc("GET /api/admin/analytics/visits", s.withAdmin(s.visitAnalytics, false))
 	mux.HandleFunc("GET /api/admin/products", s.withAdmin(s.products, false))
@@ -113,6 +115,7 @@ func main() {
 	mux.HandleFunc("POST /api/admin/products/{id}/approve", s.withAdmin(s.approveProduct, true))
 	mux.HandleFunc("POST /api/admin/products/{id}/reject", s.withAdmin(s.rejectProduct, true))
 	mux.HandleFunc("POST /api/admin/businesses/{id}/approve", s.withAdmin(s.approveBusiness, true))
+	mux.HandleFunc("POST /api/admin/businesses/{id}/reject", s.withAdmin(s.rejectBusiness, true))
 	mux.HandleFunc("GET /api/admin/home", s.withAdmin(s.homeContent, false))
 	mux.HandleFunc("GET /api/admin/discovery", s.withAdmin(s.discoverySettings, false))
 	mux.HandleFunc("PUT /api/admin/discovery", s.withAdmin(s.setDiscoverySettings, true))

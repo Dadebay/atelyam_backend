@@ -64,7 +64,7 @@ func (s *server) broadcastPush(w http.ResponseWriter, r *http.Request, actor adm
 	}
 	input.Title = strings.TrimSpace(input.Title)
 	input.Body = strings.TrimSpace(input.Body)
-	if !requestIDPattern.MatchString(input.RequestID) || (input.Audience != "all" && input.Audience != "business" && input.Audience != "customer") ||
+	if !requestIDPattern.MatchString(input.RequestID) || (input.Audience != "all" && input.Audience != "business" && input.Audience != "customer" && input.Audience != "inactive") ||
 		utf8.RuneCountInString(input.Title) < 1 || utf8.RuneCountInString(input.Title) > 100 || strings.ContainsAny(input.Title, "\r\n") ||
 		utf8.RuneCountInString(input.Body) < 1 || utf8.RuneCountInString(input.Body) > 500 || input.ExpectedDeviceCount < 1 {
 		fail(w, 400, "Invalid notification")

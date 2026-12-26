@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { ArrowDown, ArrowUp, Bell, ChevronLeft, ChevronRight, ChevronsUpDown, Search, Users } from 'lucide-react'
-import { request, type AppUser, type ListResponse, type OtpRecord } from './api'
+import { request, type AppUser, type ListResponse, type OtpRecord, type PushAudience, type PushAudienceCounts } from './api'
 import { useI18n } from './i18n'
 import { UserDetail } from './UserDetail'
 import { BroadcastPush } from './BroadcastPush'
@@ -143,7 +143,9 @@ export function UsersPage() {
   const [query, setQuery] = useState('')
   const [page, setPage] = useState(1)
   const [selectedUser, setSelectedUser] = useState<AppUser | null>(null)
-  const [showBroadcast, setShowBroadcast] = useState(false)
+  const [showBroadcast, setShowBroadcast] = useState<PushAudience | null>(null)
+  const [inactiveCount, setInactiveCount] = useState<number | null>(null)
+  useEffect(() => { request<PushAudienceCounts>('/push/audiences').then((counts) => setInactiveCount(counts.inactive.accounts)).catch(() => {}) }, [])
   const tableRef = useRef<HTMLDivElement>(null)
   const { list, loading, error } = usePrivateList<AppUser>(`/users?query=${encodeURIComponent(query)}&offset=${(page - 1) * 30}`)
   useEffect(() => {
@@ -157,14 +159,14 @@ export function UsersPage() {
   })
   function goPage(next: number) { setPage(next); tableRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }
   return <div className="page list-page otp-page users-page">
-    <div className="list-controls"><div className="users-actions"><button className="primary-button" onClick={() => setShowBroadcast(true)}><Bell size={16} /> {t('broadcastPush')}</button><div className="page-count"><Users size={15} /> {formatNumber(list.totalCount ?? 0)}</div></div><SearchForm value={draft} onChange={setDraft} onSubmit={() => { setQuery(draft.trim()); setPage(1) }} label={t('userSearch')} /></div>
+    <div className="list-controls"><div className="users-actions"><button className="primary-button" onClick={() => setShowBroadcast('all')}><Bell size={16} /> {t('broadcastPush')}</button>{inactiveCount !== null && <button className="quiet-button inactive-push-button" onClick={() => setShowBroadcast('inactive')}><Bell size={16} /> {t('inactivePush', { count: formatNumber(inactiveCount) })}</button>}<div className="page-count"><Users size={15} /> {formatNumber(list.totalCount ?? 0)}</div></div><SearchForm value={draft} onChange={setDraft} onSubmit={() => { setQuery(draft.trim()); setPage(1) }} label={t('userSearch')} /></div>
     {error && <div className="banner-error private-error" role="alert">{t('loadError')}</div>}
     <div ref={tableRef} className="table-wrap otp-table"><table><thead><tr><SortTh label={t('phoneOrUsername')} field="phone" sort={userSort} onSort={toggleUserSort} /><SortTh label={t('name')} field="name" sort={userSort} onSort={toggleUserSort} /><SortTh label={t('accountType')} field="type" sort={userSort} onSort={toggleUserSort} /><SortTh label={t('device')} field="device" sort={userSort} onSort={toggleUserSort} /><SortTh label={t('products')} field="products" sort={userSort} onSort={toggleUserSort} /><SortTh label={t('joined')} field="joined" sort={userSort} onSort={toggleUserSort} /><SortTh label={t('status')} field="status" sort={userSort} onSort={toggleUserSort} /></tr></thead><tbody>
       {!loading && sortedUsers.map((item) => <tr key={item.id} className="user-row" tabIndex={0} onClick={() => setSelectedUser(item)} onKeyDown={(event) => { if (event.key === 'Enter') setSelectedUser(item) }}><td><div className="item-cell"><span className="table-initial">{(item.name || item.phone).slice(0, 1).toUpperCase()}</span><span><strong>{userPhone(item.phone)}</strong><small>#{item.id}</small></span></div></td><td>{item.name || '—'}</td><td>{item.superuser ? t('admin') : item.staff ? t('staff') : item.businessCount > 0 ? t('businessOwner') : t('member')}</td><td>{item.deviceModel || (item.devicePlatform ? item.devicePlatform.toUpperCase() : t('unknownDevice'))}</td><td>{formatNumber(item.productCount)}</td><td>{formatDate(item.joined)}</td><td><span className={`status ${item.active ? 'status-active' : 'status-inactive'}`}><span className="status-dot" />{t(item.active ? 'active' : 'inactive')}</span></td></tr>)}
     </tbody></table>{loading ? <div className="table-empty">{t('loading')}</div> : !list.items.length && !error ? <div className="table-empty">{t('userEmpty')}</div> : null}</div>
     {!loading && list.totalCount !== undefined && <Pagination page={page} total={list.totalCount} pageSize={30} onPage={goPage} />}
     {selectedUser && <UserDetail key={selectedUser.id} user={selectedUser} onClose={() => setSelectedUser(null)} />}
-    {showBroadcast && <BroadcastPush onClose={() => setShowBroadcast(false)} />}
+    {showBroadcast && <BroadcastPush initialAudience={showBroadcast} onClose={() => setShowBroadcast(null)} />}
   </div>
 }
 

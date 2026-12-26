@@ -69,7 +69,7 @@ def main():
     if ROOT not in manifest_path.parents:
         parser.error("--manifest must be inside the catalog import directory")
     manifest, prepared = load_rows(manifest_path, args.per_category_limit)
-    category_title = CategoryTitle.objects.get(pk=8)
+    category_title = CategoryTitle.objects.get(pk=manifest.get("category_title_id", 8))
     existing_category = Hashtags.objects.filter(name__iexact=manifest["category"]["name"]).first()
     source_urls = [row["source"] for row in prepared]
     existing_sources = set(ProductImport.objects.filter(source_url__in=source_urls).values_list("source_url", flat=True))
@@ -117,7 +117,7 @@ def main():
                     continue
                 if week_count >= args.per_category_limit:
                     raise ValueError(f"Weekly category limit of {args.per_category_limit} would be exceeded")
-                username = f"tmcars-haly-source-{row['id']}"
+                username = f"tmcars-{manifest.get('account_prefix', 'haly')}-source-{row['id']}"
                 user = User.objects.filter(username=username).first()
                 if user is None:
                     user = User(username=username, is_active=False, is_staff=False, is_superuser=False)

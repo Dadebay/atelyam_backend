@@ -59,6 +59,19 @@ class BusinessOwnershipTests(TestCase):
         self.assertEqual(response.status_code, 201)
         return CategoryUser.objects.get(user=self.account, businessName=name)
 
+    def test_editing_a_rejected_business_returns_it_to_review(self):
+        business = self.create_business('Rejected')
+        for before, after in (('inactive', 'pending'), ('pending', 'pending')):
+            CategoryUser.objects.filter(id=business.id).update(status=before)
+            response = self.client.post('/mobile/updateBusiness/', {
+                'business_id': business.id, 'businessName': 'Fixed', 'businessPhone': '',
+                'description': '', 'address': '', 'tiktok': '', 'instagram': '',
+                'youtube': '', 'website': '', 'lat': '', 'long': '',
+            }, format='json')
+            self.assertEqual(response.status_code, 200)
+            business.refresh_from_db()
+            self.assertEqual(business.status, after)
+
     def test_multiple_businesses_keep_products_and_edits_separate(self):
         first = self.create_business('First')
         second = self.create_business('Second')

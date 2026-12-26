@@ -145,3 +145,14 @@ Sunucu diskinde son kontrolde 774 MB boş alan vardı. Yeni büyük arşivler ol
 - Fiziksel Android'deki giriş yapılmamış müşteri uygulamasından 5 gerçek ekran ziyareti gönderildi; canlı admin API 1 farklı ziyaretçi, 1 misafir ve 0 hesap döndürdü. Aynı ürünün iki açılışı 2 ziyaret / 1 ziyaretçi olarak doğrulandı.
 - Android müşteri uygulamasına debug test derlemesi yüklendi. Release imza yapılandırması (`mobile/app/android/key.properties`) mevcut değil; mağaza yayını yapılmadı. Android OTP uygulamasının release kurulumu ve izleme servisi korundu.
 - Yeni analitik geçmişi güncel uygulamayla başlar; eski görüntüleme sayaçları geçmiş tekil ziyaretçi olarak yorumlanmaz.
+
+## 26 Aralık — OTP 24 saat kuralı, yönetici silme, aktif olmayanlara bildirim
+
+- Paket: `atelyam-release-20261226T081109Z`, betik `deploy-update.sh`. Sunucu yedeği: `/home/ubuntu/atelyam-backups/update-20261226T081109Z`. Mac'e kopyalanmadı.
+- Son 24 saatte gönderilmemiş, numaranın en yeni OTP kodu otomatik gönderilir (önceden 10 dakika). Daha eskiler ve başarısız olanlar OTP uygulamasındaki "Gönder" düğmesiyle gönderilir.
+- Eklenen geçişler: Django `0022_account_view_milestone`, SQL `0009_inactive_audience.sql`. Ürün aktarılmadı; canlıda 1212 ürün aynı kaldı.
+- Saatlik OTP hatırlatması `OTP_REMINDER_USERNAME` (varsayılan `62990344`) hesabının Android cihazına gider. İlk gerçek hatırlatma henüz görülmedi.
+- Aynı gün ek güncelleme (yalnızca Go programı): başarısız/belirsiz OTP'ler 5, 10, 15, 20 dakika arayla, toplam 5 kez otomatik denenir. Önceki program: `/home/ubuntu/atelyam-backups/api-20261226T082112Z`. OTP uygulaması kodları arka planda da gönderir.
+- Aynı gün 63 ürün (33 Instagram, 30 TMCARS kışlık) canlıya görünür eklendi: 1212 → 1275. Yedek: `/home/ubuntu/atelyam-backups/products-20261226T083242Z`. Hepsi `mobile_productimport.week_start='2026-12-21'` ile bulunur.
+- OpenVPN (`openvpn-server@server`, `openvpn-iptables`) kapatıldı, dosyaları duruyor. Boş `yitigorec` veritabanı bağlantıya kapatıldı; yedek `/home/ubuntu/backups/yitigorec-20261226.dump`. `kumush` Stock tarafından kullanılıyor.
+- 1 GB `/swapfile` açıldı ve `/etc/fstab` içine eklendi (önceki hali: `/etc/fstab.bak-20261226`).

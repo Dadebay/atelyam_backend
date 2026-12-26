@@ -62,6 +62,12 @@ const tr = {
   productApprovalEffect: 'Onaydan sonra ürün uygulamada görünür.',
   productRejectEffect: 'Reddedilen ürün uygulamada görünmez; kayıt saklanır.',
   businessApprovalEffect: 'Onaydan sonra işletme hesabı etkinleşir.',
+  rejectReason: 'Red sebebi (kullanıcıya gönderilir)',
+  rejectPreview: 'Gidecek bildirim: {message}',
+  rejectNoDevice: 'Bu kullanıcının kayıtlı cihazı yok; başvuru reddedilir ama bildirim gitmez.',
+  rejectAndNotify: 'Reddet ve bildir',
+  rejectNotified: 'Başvuru reddedildi, kullanıcıya bildirim gönderildi.',
+  rejectNotNotified: 'Başvuru reddedildi ama kullanıcıya bildirim gönderilemedi.',
   managementLog: 'Yönetim kaydı', activityIntro: 'Paneldeki onaylar ve parola değişiklikleri burada tutulur.',
   approvedEvent: '{kind} #{id} onaylandı', rejectedEvent: '{kind} #{id} reddedildi', byActor: '{actor} tarafından · {date}',
   noActivity: 'Henüz işlem yok.', activityEmpty: 'Yeni panelden verilen kararlar burada görünecek.',
@@ -92,6 +98,7 @@ const tr = {
   topViewedProduct: 'En çok baktığı ürün', viewCount: '{count} görüntüleme', noProductActivity: 'Yeni uygulama sürümünden henüz ürün verisi yok.',
   broadcastPush: 'Toplu bildirim gönder', audience: 'Hedef kitle', audienceAll: 'Tüm kullanıcılar',
   audienceBusiness: 'İşletmeler', audienceCustomer: 'Normal kullanıcılar',
+  audienceInactive: '7 gündür girmeyenler', inactivePush: '{count} kullanıcı aktif değil', pushInactiveLegacy: '{count} telefon bir hesaba bağlı değil ve son giriş tarihi bilinmiyor; bunlar da dahil. Bazıları uygulamayı silmiş olabilir.',
   pushAccounts: 'Toplam hesap', pushReachable: 'Eşleşmiş hesap', pushDevices: 'FCM tokenı',
   pushLegacy: '{count} eski token hesapla eşleşmiyor; Tüm kullanıcılar seçilince bunlar da dahil edilir. Tekil kişi sayısı bilinmez.',
   pushUnavailable: '{count} hesabın eşleşmiş FCM cihazı yok. Yeni mobil sürüm açıldıkça cihazlar hesaba bağlanır.',
@@ -132,6 +139,7 @@ const tr = {
   adminPasswordLength: 'Yeni parola 12–128 karakter olmalı.', adminPasswordMismatch: 'Yeni parolalar eşleşmiyor.', adminPasswordChanged: 'Parola değiştirildi; hesabın eski oturumları kapatıldı.',
   adminPasswordCurrentWrong: 'Mevcut parolan yanlış.', adminPasswordError: 'Parola değiştirilemedi.', adminSavePassword: 'Parolayı kaydet',
   adminPasswordEvent: 'Admin #{id} parolası değiştirildi',
+  adminRemove: 'Yöneticiyi sil', adminRemoveYes: 'Evet, sil', adminRemoveHint: 'Bu hesap panele giremez olur. İşlem geçmişi korunur.', adminRemoveConfirm: '@{name} yönetici listesinden silinsin mi? Açık oturumları da kapanır.', adminRemoved: '@{name} silindi.', adminRemoveDevice: 'OTP gönderen telefon bu hesaba bağlı. Silinirse kod gönderimi durur, bu yüzden silinemez.', adminRemoveError: 'Yönetici silinemedi.', adminRemovedEvent: 'Admin #{id} silindi',
 } as const
 
 export type TranslationKey = keyof typeof tr
@@ -193,6 +201,12 @@ const en: Record<TranslationKey, string> = {
   productApprovalEffect: 'After approval, this product appears in the app.',
   productRejectEffect: 'Rejected products are hidden in the app; the record is kept.',
   businessApprovalEffect: 'After approval, this business account becomes active.',
+  rejectReason: 'Rejection reason (sent to the user)',
+  rejectPreview: 'Notification: {message}',
+  rejectNoDevice: 'This user has no registered device; the application is rejected but no notification is sent.',
+  rejectAndNotify: 'Reject and notify',
+  rejectNotified: 'Application rejected and the user was notified.',
+  rejectNotNotified: 'Application rejected, but the user could not be notified.',
   managementLog: 'Management log', activityIntro: 'Panel approvals and password changes are recorded here.',
   approvedEvent: '{kind} #{id} approved', rejectedEvent: '{kind} #{id} rejected', byActor: 'By {actor} · {date}',
   noActivity: 'No activity yet.', activityEmpty: 'Decisions made in this panel will appear here.',
@@ -223,6 +237,7 @@ const en: Record<TranslationKey, string> = {
   topViewedProduct: 'Most viewed product', viewCount: '{count} views', noProductActivity: 'No product activity from the updated app yet.',
   broadcastPush: 'Send group notification', audience: 'Audience', audienceAll: 'All users',
   audienceBusiness: 'Businesses', audienceCustomer: 'Regular users',
+  audienceInactive: 'Not opened for 7 days', inactivePush: '{count} users inactive', pushInactiveLegacy: '{count} phones are not linked to an account and have no known last visit; they are included. Some may have removed the app.',
   pushAccounts: 'Total accounts', pushReachable: 'Linked accounts', pushDevices: 'FCM tokens',
   pushLegacy: '{count} legacy tokens are not linked to accounts; All users includes them. Unique people cannot be counted.',
   pushUnavailable: '{count} accounts have no linked FCM device. Devices link when users open the updated app.',
@@ -262,6 +277,7 @@ const en: Record<TranslationKey, string> = {
   adminPasswordLength: 'The new password must have 12–128 characters.', adminPasswordMismatch: 'The new passwords do not match.', adminPasswordChanged: 'Password changed and previous sessions closed.',
   adminPasswordCurrentWrong: 'Your current password is incorrect.', adminPasswordError: 'Could not change password.', adminSavePassword: 'Save password',
   adminPasswordEvent: 'Password changed for admin #{id}',
+  adminRemove: 'Remove administrator', adminRemoveYes: 'Yes, remove', adminRemoveHint: 'This account will lose panel access. Its activity history is kept.', adminRemoveConfirm: 'Remove @{name} from administrators? Open sessions will also end.', adminRemoved: '@{name} was removed.', adminRemoveDevice: 'The phone that sends login codes is linked to this account. Removing it would stop the codes, so it cannot be removed.', adminRemoveError: 'Could not remove the administrator.', adminRemovedEvent: 'Admin #{id} removed',
 }
 
 const ru: Record<TranslationKey, string> = {
@@ -321,6 +337,12 @@ const ru: Record<TranslationKey, string> = {
   productApprovalEffect: 'После одобрения товар появится в приложении.',
   productRejectEffect: 'Отклонённый товар скрыт в приложении; запись сохранена.',
   businessApprovalEffect: 'После одобрения бизнес-аккаунт станет активным.',
+  rejectReason: 'Причина отказа (отправляется пользователю)',
+  rejectPreview: 'Уведомление: {message}',
+  rejectNoDevice: 'У пользователя нет устройства; заявка будет отклонена без уведомления.',
+  rejectAndNotify: 'Отклонить и уведомить',
+  rejectNotified: 'Заявка отклонена, пользователь уведомлён.',
+  rejectNotNotified: 'Заявка отклонена, но уведомить пользователя не удалось.',
   managementLog: 'Журнал управления', activityIntro: 'Здесь сохраняются решения и изменения паролей в панели.',
   approvedEvent: '{kind} #{id} одобрен', rejectedEvent: '{kind} #{id} отклонён', byActor: '{actor} · {date}',
   noActivity: 'Пока нет действий.', activityEmpty: 'Решения из этой панели появятся здесь.',
@@ -351,6 +373,7 @@ const ru: Record<TranslationKey, string> = {
   topViewedProduct: 'Самый просматриваемый товар', viewCount: '{count} просмотров', noProductActivity: 'Данных из новой версии приложения пока нет.',
   broadcastPush: 'Массовая рассылка', audience: 'Аудитория', audienceAll: 'Все пользователи',
   audienceBusiness: 'Бизнес-аккаунты', audienceCustomer: 'Обычные пользователи',
+  audienceInactive: 'Не заходили 7 дней', inactivePush: '{count} неактивных пользователей', pushInactiveLegacy: '{count} телефонов не привязаны к учетной записи, дата последнего входа неизвестна; они тоже включены. Часть могла удалить приложение.',
   pushAccounts: 'Всего аккаунтов', pushReachable: 'Привязанных аккаунтов', pushDevices: 'FCM токенов',
   pushLegacy: '{count} старых токенов не привязаны к аккаунтам; «Все пользователи» включает их. Число уникальных людей неизвестно.',
   pushUnavailable: 'У {count} аккаунтов нет привязанного FCM-устройства. Устройства привяжутся после открытия новой версии приложения.',
@@ -390,6 +413,7 @@ const ru: Record<TranslationKey, string> = {
   adminPasswordLength: 'Новый пароль должен содержать 12–128 символов.', adminPasswordMismatch: 'Новые пароли не совпадают.', adminPasswordChanged: 'Пароль изменен, прежние сеансы закрыты.',
   adminPasswordCurrentWrong: 'Неверный текущий пароль.', adminPasswordError: 'Не удалось изменить пароль.', adminSavePassword: 'Сохранить пароль',
   adminPasswordEvent: 'Изменен пароль администратора #{id}',
+  adminRemove: 'Удалить администратора', adminRemoveYes: 'Да, удалить', adminRemoveHint: 'Учетная запись потеряет доступ к панели. История действий сохранится.', adminRemoveConfirm: 'Удалить @{name} из администраторов? Открытые сеансы тоже завершатся.', adminRemoved: '@{name} удален.', adminRemoveDevice: 'К этой учетной записи привязан телефон, отправляющий коды. После удаления отправка остановится, поэтому удалить ее нельзя.', adminRemoveError: 'Не удалось удалить администратора.', adminRemovedEvent: 'Администратор #{id} удален',
 }
 
 const tk: Record<TranslationKey, string> = {
@@ -449,6 +473,12 @@ const tk: Record<TranslationKey, string> = {
   productApprovalEffect: 'Tassyklanandan soň haryt programmada görüner.',
   productRejectEffect: 'Ret edilen haryt programmada görünmez; ýazgy saklanýar.',
   businessApprovalEffect: 'Tassyklanandan soň biznes hasaby işjeňleşer.',
+  rejectReason: 'Ret etmegiň sebäbi (ulanyja iberilýär)',
+  rejectPreview: 'Iberiljek bildiriş: {message}',
+  rejectNoDevice: 'Bu ulanyjynyň hasaba alnan enjamy ýok; ýüz tutma ret ediler, ýöne bildiriş gitmez.',
+  rejectAndNotify: 'Ret et we habar ber',
+  rejectNotified: 'Ýüz tutma ret edildi, ulanyja bildiriş iberildi.',
+  rejectNotNotified: 'Ýüz tutma ret edildi, ýöne ulanyja bildiriş iberilmedi.',
   managementLog: 'Dolandyryş ýazgylary', activityIntro: 'Paneldäki tassyklamalar we açar söz üýtgeşmeleri şu ýerde saklanýar.',
   approvedEvent: '{kind} #{id} tassyklandy', rejectedEvent: '{kind} #{id} ret edildi', byActor: '{actor} tarapyndan · {date}',
   noActivity: 'Heniz hereket ýok.', activityEmpty: 'Bu paneldäki kararlar şu ýerde görüner.',
@@ -479,6 +509,7 @@ const tk: Record<TranslationKey, string> = {
   topViewedProduct: 'Iň köp gören harydy', viewCount: '{count} gezek görüldi', noProductActivity: 'Täze programmadan entek haryt maglumaty ýok.',
   broadcastPush: 'Toparlaýyn bildiriş iber', audience: 'Alyjylar', audienceAll: 'Ähli ulanyjylar',
   audienceBusiness: 'Biznesler', audienceCustomer: 'Adaty ulanyjylar',
+  audienceInactive: '7 günden bäri girmeýänler', inactivePush: '{count} ulanyjy işjeň däl', pushInactiveLegacy: '{count} telefon hasaba bagly däl we soňky giriş senesi näbelli; olar hem goşulýar. Käbiri programmany pozan bolup biler.',
   pushAccounts: 'Jemi hasap', pushReachable: 'Baglanan hasap', pushDevices: 'FCM tokeni',
   pushLegacy: '{count} köne token hasaba bagly däl; Ähli ulanyjylar saýlananda olar hem goşulýar. Aýratyn adam sany belli däl.',
   pushUnavailable: '{count} hasapda baglanan FCM enjamy ýok. Täze programma açylanda enjam hasaba baglanar.',
@@ -518,6 +549,7 @@ const tk: Record<TranslationKey, string> = {
   adminPasswordLength: 'Täze açar söz 12–128 nyşan bolmaly.', adminPasswordMismatch: 'Täze açar sözler gabat gelenok.', adminPasswordChanged: 'Açar söz üýtgedildi, öňki sessiýalar ýapyldy.',
   adminPasswordCurrentWrong: 'Häzirki açar sözüňiz nädogry.', adminPasswordError: 'Açar sözi üýtgedip bolmady.', adminSavePassword: 'Açar sözi sakla',
   adminPasswordEvent: 'Admin #{id} açar sözi üýtgedildi',
+  adminRemove: 'Admini poz', adminRemoveYes: 'Hawa, poz', adminRemoveHint: 'Bu hasap panele girip bilmez. Hereket taryhy saklanýar.', adminRemoveConfirm: '@{name} adminlerden pozulsynmy? Açyk sessiýalary hem ýapylar.', adminRemoved: '@{name} pozuldy.', adminRemoveDevice: 'OTP iberýän telefon bu hasaba bagly. Pozulsa kod ibermek durar, şonuň üçin pozup bolmaýar.', adminRemoveError: 'Admin pozulmady.', adminRemovedEvent: 'Admin #{id} pozuldy',
 }
 
 const messages: Record<Language, Record<TranslationKey, string>> = { tr, en, ru, tk }

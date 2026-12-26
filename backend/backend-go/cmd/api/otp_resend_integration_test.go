@@ -39,7 +39,7 @@ func TestResendOldOTPBecomesVisibleAndClaimable(t *testing.T) {
 		t.Run(fixture.region, func(t *testing.T) {
 			var id int64
 			if err := db.QueryRow(ctx, `INSERT INTO `+fixture.table+`(phone,otp,validate,send,created)
-				VALUES($1,'0000',false,false,now()-interval '6 hours') RETURNING id`, fixture.phone).Scan(&id); err != nil {
+				VALUES($1,'0000',false,false,now()-interval '2 days') RETURNING id`, fixture.phone).Scan(&id); err != nil {
 				t.Fatal(err)
 			}
 			pending := func() int {

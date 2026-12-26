@@ -1,0 +1,51 @@
+{
+ "week_start": "2026-12-21",
+ "observed_at": "2026-12-26",
+ "category": {
+  "name": "Köwüşler"
+ },
+ "category_title_id": 7,
+ "account_prefix": "winter",
+ "items": [
+  {
+   "id": "4461625572",
+   "name": "Gyzyl bezegli gara deri gyşlyk ädik",
+   "price": "850.00",
+   "source": "https://tmcars.info/others/4461625572/sapogi-kojanye",
+   "image_url": "https://media.tapgo.biz/tmcars-images/thumbnail/2026/12/17/10/52/cee05ee1-a7af-41e0-8c9f-e12a5c1bf46a.webp",
+   "description": "TMCARS ilany boýunça: Täze. Hakyky deri, ýyly içlikli. Razmer: 37.",
+   "image_sha256": "df09d6cc27b50759043ddc74d598bd7684af93c77647eeeee996e53d421879a1",
+   "raw_image_path": "winter-20261226/raw/4461625572.webp"
+  },
+  {
+   "id": "4404266339",
+   "name": "Goňur uggi",
+   "price": "800.00",
+   "source": "https://tmcars.info/others/4404266339/uggi",
+   "image_url": "https://media.tapgo.biz/tmcars-images/thumbnail/2026/09/27/11/00/9f0375a0-0cba-4e1d-b6b5-de11a0a02c8e.webp",
+   "description": "TMCARS ilany boýunça: Täze. Razmer: 38–39.",
+   "image_sha256": "c7e7997eccd202257ca6aad1bd5225de6032df63b9372ee4863f69a25827e20e",
+   "raw_image_path": "winter-20261226/raw/4404266339.webp"
+  },
+  {
+   "id": "4475117392",
+   "name": "Ak sütükli gara uggi",
+   "price": "200.00",
+   "source": "https://tmcars.info/others/4475117392/uggi-adikler",
+   "image_url": "https://media.tapgo.biz/tmcars-images/thumbnail/2026/12/23/02/25/5cc6250a-bdf8-402a-b5d2-77780edb6c22.webp",
+   "description": "TMCARS ilany boýunça: Bahasy 200 manatdan. Satyjy suw geçirmeýär diýýär. Razmer we reňkleri bar.",
+   "image_sha256": "620e6a47dec5805d60c24ac67b32669caf06a29732cd89dab14505c6a4fd1675",
+   "raw_image_path": "winter-20261226/raw/4475117392.webp"
+  },
+  {
+   "id": "4452906769",
+   "name": "O'SHADE uzyn gara deri ädik",
+   "price": "2000.00",
+   "source": "https://tmcars.info/others/4452906769/sapogi-naturalnaya-koja-oshad",
+   "image_url": "https://media.tapgo.biz/tmcars-images/thumbnail/2026/11/25/17/55/f1f4b253-3657-4e6a-8940-0bfc5981c35d.webp",
+   "description": "TMCARS ilany boýunça: Täze. Hakyky deri, sütük içlikli, dyzdan ýokary. Razmer: 41.",
+   "image_sha256": "dc373ca5a23015ec98409a0f24585ddd679d091df03ff21a504bcdb5f04c4a20",
+   "raw_image_path": "winter-20261226/raw/4452906769.webp"
+  }
+ ]
+}

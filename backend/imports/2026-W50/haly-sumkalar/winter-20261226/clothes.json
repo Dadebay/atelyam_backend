@@ -1,0 +1,271 @@
+{
+ "week_start": "2026-12-21",
+ "observed_at": "2026-12-26",
+ "category": {
+  "name": "Gyş möwsümi"
+ },
+ "category_title_id": 12,
+ "account_prefix": "winter",
+ "items": [
+  {
+   "id": "4435225143",
+   "name": "Klassik çal palto",
+   "price": "650.00",
+   "source": "https://tmcars.info/others/4435225143/palto-palto-jinsy",
+   "image_url": "https://media.tapgo.biz/tmcars-images/thumbnail/2026/11/08/15/45/da4fad1d-0fdd-4b9c-8616-7561d8655ba8.webp",
+   "description": "TMCARS ilany boýunça: Täze, geýilmedik. Türkiýäniň önümi. Razmer: 42.",
+   "image_sha256": "39e38448e58818aed15028cbc3bb48e2bae1d441b21743ae84ec8ea8f88f720b",
+   "raw_image_path": "winter-20261226/raw/4435225143.webp"
+  },
+  {
+   "id": "4477569295",
+   "name": "Uzyn goýy reňkli palto",
+   "price": "600.00",
+   "source": "https://tmcars.info/others/4477569295/palto",
+   "image_url": "https://media.tapgo.biz/tmcars-images/thumbnail/2026/12/26/11/47/6ba47268-f3e0-4f3b-b6cb-0ae50f1ecd32.webp",
+   "description": "TMCARS ilany boýunça: Geýilmedik, sargyt bilen gelen.",
+   "image_sha256": "27208865de108987a01ff6a4c8cf4c96d0b5ac1d268fef257d038efdf443811d",
+   "raw_image_path": "winter-20261226/raw/4477569295.webp"
+  },
+  {
+   "id": "4457153747",
+   "name": "Sütük ýakaly gülgüne gysga palto",
+   "price": "2000.00",
+   "source": "https://tmcars.info/others/4457153747/palto-palto-brendovyi",
+   "image_url": "https://media.tapgo.biz/tmcars-images/thumbnail/2026/12/01/22/39/4328f3c9-9a65-473b-9fb0-ca7078d0f584.webp",
+   "description": "TMCARS ilany boýunça: Geýilmedik. Oversize fason. Türkiýäniň önümi.",
+   "image_sha256": "a1f64f9fac02e7650e94d4951e176a210ac009f990fe924687cbc6fd9e6db07b",
+   "raw_image_path": "winter-20261226/raw/4457153747.webp"
+  },
+  {
+   "id": "4477511776",
+   "name": "Goňur-çal kaşemir palto",
+   "price": "1000.00",
+   "source": "https://tmcars.info/others/4477511776/palto-cashemir",
+   "image_url": "https://media.tapgo.biz/tmcars-images/thumbnail/2026/12/26/10/08/ce72d9e9-4d7b-411e-89d4-4671a6aee1d4.webp",
+   "description": "TMCARS ilany boýunça: Geýilmedik, galyň. Satyjy 75–80 kg aralygyna maslahat berýär.",
+   "image_sha256": "ab80c06e32578ac4fa6683a54e6ebba450c244d412056e44f6ab545def382bc4",
+   "raw_image_path": "winter-20261226/raw/4477511776.webp"
+  },
+  {
+   "id": "4415056518",
+   "name": "Açyk çal kapýuşonly puhowik",
+   "price": "500.00",
+   "source": "https://tmcars.info/others/4415056518/kurtka-jenskaya",
+   "image_url": "https://media.tapgo.biz/tmcars-images/thumbnail/2026/10/11/17/58/e25c6cbc-aac6-4e68-8373-bc560c56ec35.webp",
+   "description": "TMCARS ilany boýunça: Täze.",
+   "image_sha256": "1de03445e28d1aac79364cd8b5fffdc4078aa89f7680d0723db117f0c130062d",
+   "raw_image_path": "winter-20261226/raw/4415056518.webp"
+  },
+  {
+   "id": "4399165065",
+   "name": "Sütük kapýuşonly zeýtun reňkli kurtka",
+   "price": "300.00",
+   "source": "https://tmcars.info/others/4399165065/kurtka-jenskaya",
+   "image_url": "https://media.tapgo.biz/tmcars-images/thumbnail/2026/09/20/18/53/e1aac97a-97cb-4284-bc15-0513721378de.webp",
+   "description": "TMCARS ilany boýunça: Täze. Türkiýäniň önümi. Razmer: 2XL.",
+   "image_sha256": "de2c573d2c07c05a0f62fb58c804076772cf5c7cf0091a072d405b1e3ec42f41",
+   "raw_image_path": "winter-20261226/raw/4399165065.webp"
+  },
+  {
+   "id": "4415053996",
+   "name": "Sütük kapýuşonly gara kurtka",
+   "price": "450.00",
+   "source": "https://tmcars.info/others/4415053996/kurtka-jenskaya",
+   "image_url": "https://media.tapgo.biz/tmcars-images/thumbnail/2026/10/11/17/55/653c242e-4563-4e1e-913f-cd6a6a1ad8b5.webp",
+   "description": "TMCARS ilany boýunça: Täze. Içi sütükli.",
+   "image_sha256": "bbffa4696faaa07882211454f37d8ccf362ccbaf32fa358b5c2c515627917f7a",
+   "raw_image_path": "winter-20261226/raw/4415053996.webp"
+  },
+  {
+   "id": "4470580822",
+   "name": "Goýy badamjan reňkli uzyn kurtka",
+   "price": "400.00",
+   "source": "https://tmcars.info/others/4470580822/kurtka-jenskaya",
+   "image_url": "https://media.tapgo.biz/tmcars-images/thumbnail/2026/12/16/23/39/8e2e4b14-e57f-4f11-9027-17e1d43962ba.webp",
+   "description": "TMCARS ilany boýunça: Täze. Ýyly, kapýuşonly.",
+   "image_sha256": "1b7d0d42e94991c270d33c0191041f984d42f2c013312b44ca6bfefa75452d71",
+   "raw_image_path": "winter-20261226/raw/4470580822.webp"
+  },
+  {
+   "id": "4450575170",
+   "name": "Süýt reňkli uzyn ýeňsiz kurtka",
+   "price": "200.00",
+   "source": "https://tmcars.info/others/4450575170/puhovik-yensiz-kurtga",
+   "image_url": "https://media.tapgo.biz/tmcars-images/thumbnail/2026/11/22/20/16/652171e6-1ff8-4215-9ffe-e12ba25a8e68.webp",
+   "description": "TMCARS ilany boýunça: Täze, geýilmedik.",
+   "image_sha256": "580b092f3539a6a181c6ad5289159fd1dfe2a0d8a34be3728c75d3be330d0e87",
+   "raw_image_path": "winter-20261226/raw/4450575170.webp"
+  },
+  {
+   "id": "4470789464",
+   "name": "Oversize sary-goňur puhowik",
+   "price": "450.00",
+   "source": "https://tmcars.info/others/4470789464/jenskii-puhovik",
+   "image_url": "https://media.tapgo.biz/tmcars-images/thumbnail/2026/12/17/11/31/aa36263f-7219-49d4-927f-d332d2d2730f.webp",
+   "description": "TMCARS ilany boýunça: Täze. Tebigy ýelek dolgusy. Standart razmer.",
+   "image_sha256": "f37be9db53f311af34fe6de1759ccf2f3f0b35b17c334aec1ffed808362155f6",
+   "raw_image_path": "winter-20261226/raw/4470789464.webp"
+  },
+  {
+   "id": "4457183759",
+   "name": "Ak Colin's puhowik",
+   "price": "350.00",
+   "source": "https://tmcars.info/others/4457183759/puhovik-colins",
+   "image_url": "https://media.tapgo.biz/tmcars-images/thumbnail/2026/12/01/23/27/bcfd5ca3-6800-428b-a0d7-24cc7f470f5e.webp",
+   "description": "TMCARS ilany boýunça: Täze. Razmer: L.",
+   "image_sha256": "73a8d85430662d44595dc0feff551ac0060209c85002f34f3508601d3fa8d5db",
+   "raw_image_path": "winter-20261226/raw/4457183759.webp"
+  },
+  {
+   "id": "4464251599",
+   "name": "Uzaldylan gara puhowik",
+   "price": "700.00",
+   "source": "https://tmcars.info/others/4464251599/novoe-palto-puhovik",
+   "image_url": "https://media.tapgo.biz/tmcars-images/thumbnail/2026/12/09/18/02/10aa8bef-51db-4b4b-ad18-ce8a4b410a98.webp",
+   "description": "TMCARS ilany boýunça: Täze. Giň kapýuşonly. Razmer: L.",
+   "image_sha256": "e086c82af2a3d3b9280fcea3e8ca2423127cd1edfa36e3e21274eeedcd49526b",
+   "raw_image_path": "winter-20261226/raw/4464251599.webp"
+  },
+  {
+   "id": "4470219835",
+   "name": "H&M uzyn gara puhowik",
+   "price": "3200.00",
+   "source": "https://tmcars.info/others/4470219835/puhovik-hm-iz-puha",
+   "image_url": "https://media.tapgo.biz/tmcars-images/thumbnail/2026/12/16/14/52/8abe5b5d-93c1-474b-b35f-78365a521e0b.webp",
+   "description": "TMCARS ilany boýunça: Täze. Tebigy ýelek dolgusy. Razmer: S–M.",
+   "image_sha256": "a0617ea2dca4fa2440eedf5a41bf25d31e3cb7aa41d5d3404479232e795a1dbc",
+   "raw_image_path": "winter-20261226/raw/4470219835.webp"
+  },
+  {
+   "id": "4475113920",
+   "name": "Gaz ýelekli gara puhowik, 100 sm",
+   "price": "750.00",
+   "source": "https://tmcars.info/others/4475113920/kurtka-puhovik",
+   "image_url": "https://media.tapgo.biz/tmcars-images/thumbnail/2026/12/23/02/07/b5db4b49-62d7-4adb-92e8-4f0ba4e1744d.webp",
+   "description": "TMCARS ilany boýunça: Täze. Ýeňil we ýyly. Uzynlygy 100 sm. Razmer: S–M (36–38). Welaýatlara iberilýär.",
+   "image_sha256": "2c989aef33b9a437d9dddd942d9382bbd65fac0000b73a566d7435501856f52f",
+   "raw_image_path": "winter-20261226/raw/4475113920.webp"
+  },
+  {
+   "id": "4393190572",
+   "name": "Çal dublýonka, 120 sm",
+   "price": "300.00",
+   "source": "https://tmcars.info/others/4393190572/dublenka-dublenka",
+   "image_url": "https://media.tapgo.biz/tmcars-images/thumbnail/2026/09/12/17/22/43d281c0-583f-4150-99fb-202edf0917fa.webp",
+   "description": "TMCARS ilany boýunça: Täze. Emeli material. Uzynlygy 120 sm. Razmer: M.",
+   "image_sha256": "41d5c5dcfb6ee38d918ba0d01981f82269db27496e1d19e2bdd9e849223aee45",
+   "raw_image_path": "winter-20261226/raw/4393190572.webp"
+  },
+  {
+   "id": "4366511061",
+   "name": "Bej şuba",
+   "price": "750.00",
+   "source": "https://tmcars.info/others/4366511061/suba",
+   "image_url": "https://media.tapgo.biz/tmcars-images/thumbnail/2026/08/08/13/37/111c81e3-2277-4a29-bd0b-b667096d1280.webp",
+   "description": "TMCARS ilany boýunça: Täze, geýilmedik. Türkiýäniň önümi. Hor bedene laýyk.",
+   "image_sha256": "099c32f834decba34f7803d6f60bfb4420b9b213e12667e6d61045d2337f97f4",
+   "raw_image_path": "winter-20261226/raw/4366511061.webp"
+  },
+  {
+   "id": "4440709894",
+   "name": "Goňur uzyn tüýli şuba",
+   "price": "300.00",
+   "source": "https://tmcars.info/others/4440709894/suba",
+   "image_url": "https://media.tapgo.biz/tmcars-images/thumbnail/2026/11/10/21/01/63e3dc6c-53b5-45a5-80c2-a355227428cf.webp",
+   "description": "TMCARS ilany boýunça: Täze, geýilmedik. Satyjy 50–85 kg aralygyna maslahat berýär.",
+   "image_sha256": "b94bd03831d9c7943a713979194db434d4ddd818b2cc8730ac14d5d3d5d6c8e1",
+   "raw_image_path": "winter-20261226/raw/4440709894.webp"
+  },
+  {
+   "id": "4411387589",
+   "name": "Uly ýakaly gara şuba",
+   "price": "500.00",
+   "source": "https://tmcars.info/others/4411387589/suba",
+   "image_url": "https://media.tapgo.biz/tmcars-images/thumbnail/2026/10/06/10/47/3c0eef36-0deb-4866-b56e-789ad032094d.webp",
+   "description": "TMCARS ilany boýunça: Täze, geýilmedik. Razmer: M.",
+   "image_sha256": "e3745126bfcc0f466ceff57451ca1e70a845858d67b72dc7c6d0db7f078734e2",
+   "raw_image_path": "winter-20261226/raw/4411387589.webp"
+  },
+  {
+   "id": "4477509812",
+   "name": "Zolakly goňur gysga şuba",
+   "price": "750.00",
+   "source": "https://tmcars.info/others/4477509812/suba",
+   "image_url": "https://media.tapgo.biz/tmcars-images/thumbnail/2026/12/26/10/04/7c134bfb-f7e8-4978-9274-b88025ca80e0.webp",
+   "description": "TMCARS ilany boýunça: Täze. Razmer: XL.",
+   "image_sha256": "5d8d63759099fe4924c12311009b34cec915fa3399d50fdac1d6ce5518e4264d",
+   "raw_image_path": "winter-20261226/raw/4477509812.webp"
+  },
+  {
+   "id": "4412089521",
+   "name": "Küşt nagyşly gök-ýaşyl switer",
+   "price": "220.00",
+   "source": "https://tmcars.info/others/4412089521/novyi-sviter-pulover-switer",
+   "image_url": "https://media.tapgo.biz/tmcars-images/thumbnail/2026/10/07/09/54/f530829b-3dbb-4b2a-b7cc-79355f278551.webp",
+   "description": "TMCARS ilany boýunça: Täze.",
+   "image_sha256": "9c13712201e1ee1ca28665376370816b58c50ed8af3e17b4512b63c112b2831c",
+   "raw_image_path": "winter-20261226/raw/4412089521.webp"
+  },
+  {
+   "id": "4471536911",
+   "name": "H&M açyk reňkli guşakly palto",
+   "price": "800.00",
+   "source": "https://tmcars.info/others/4471536911/palto-hm-novoe",
+   "image_url": "https://media.tapgo.biz/tmcars-images/thumbnail/2026/12/18/12/39/34f56c8b-ce55-4791-9dcd-c45dbcf21de3.webp",
+   "description": "TMCARS ilany boýunça: Täze. Razmer: XL, giň biçüw (44–46).",
+   "image_sha256": "5680803d3c278864266ec095db00b5a410f6af5179d2897ddf6c88492248becb",
+   "raw_image_path": "winter-20261226/raw/4471536911.webp"
+  },
+  {
+   "id": "4464246961",
+   "name": "ZARA çal ýüň palto",
+   "price": "1000.00",
+   "source": "https://tmcars.info/others/4464246961/novoe-palto-zara",
+   "image_url": "https://media.tapgo.biz/tmcars-images/thumbnail/2026/12/09/17/52/67dedf72-fb6d-4060-a1ff-cc41b4e61a86.webp",
+   "description": "TMCARS ilany boýunça: Täze. Ýüň. Razmer: XL.",
+   "image_sha256": "7e2fbff522e905b86a1490aa412e85e01fa5a72e266eab27d3fdadeb28344337",
+   "raw_image_path": "winter-20261226/raw/4464246961.webp"
+  },
+  {
+   "id": "4470264219",
+   "name": "Klassik uzyn gara palto",
+   "price": "1400.00",
+   "source": "https://tmcars.info/others/4470264219/cernoe-palto-klassika",
+   "image_url": "https://media.tapgo.biz/tmcars-images/thumbnail/2026/12/16/16/19/d3802d25-6bad-4cce-bec2-222e141f5ca9.webp",
+   "description": "TMCARS ilany boýunça: Täze, etiketkasy bar.",
+   "image_sha256": "2dce60ee9cf6866c58b707fdf70a7728b017a77c5bbecaed125737cf64f61f00",
+   "raw_image_path": "winter-20261226/raw/4470264219.webp"
+  },
+  {
+   "id": "4441292126",
+   "name": "Sütük ýakaly gara gysga palto",
+   "price": "600.00",
+   "source": "https://tmcars.info/others/4441292126/palto-palto",
+   "image_url": "https://media.tapgo.biz/tmcars-images/thumbnail/2026/11/11/17/21/1a924619-d902-4a8e-82c1-827f47ce90a4.webp",
+   "description": "TMCARS ilany boýunça: Täze, geýilmedik.",
+   "image_sha256": "f5d34e863a0437b6b0f0e9f1cf27a895c34fb53315d3b343da25ddce023585c0",
+   "raw_image_path": "winter-20261226/raw/4441292126.webp"
+  },
+  {
+   "id": "4458893813",
+   "name": "Guşakly gara palto — Snežnaýa Korolewa",
+   "price": "4000.00",
+   "source": "https://tmcars.info/others/4458893813/palto",
+   "image_url": "https://media.tapgo.biz/tmcars-images/thumbnail/2026/12/03/20/39/be4f81d8-84b9-4b43-b842-032d70e89a18.webp",
+   "description": "TMCARS ilany boýunça: Täze, ýyly. Razmer: M (satyjy 70–75 kg diýýär).",
+   "image_sha256": "4579975a9f41e427c837aa20efb23bbcaff4cb5dc9b14a4e20f046bb9ff98e9e",
+   "raw_image_path": "winter-20261226/raw/4458893813.webp"
+  },
+  {
+   "id": "4456255666",
+   "name": "Miss Style sütük ýakaly palto",
+   "price": "1500.00",
+   "source": "https://tmcars.info/others/4456255666/palto-palto",
+   "image_url": "https://media.tapgo.biz/tmcars-images/thumbnail/2026/11/30/17/11/e8a19df6-298b-447e-85a3-9a4f819873de.webp",
+   "description": "TMCARS ilany boýunça: Täze, geýilmedik. Razmer: 50.",
+   "image_sha256": "2aa0662d4f8ce46feb6857acf3399ca3d9fd4402eefcf3019316dc4d5dc9d4d2",
+   "raw_image_path": "winter-20261226/raw/4456255666.webp"
+  }
+ ]
+}

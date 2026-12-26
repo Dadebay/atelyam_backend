@@ -41,3 +41,8 @@
 .admin-password-form .primary-button:hover:not(:disabled){background:#17492e;filter:none}
 @media(max-width:960px){.admin-accounts-layout{grid-template-columns:1fr}}
 @media(max-width:600px){.aa-body{padding:16px 12px 40px}.admin-account-facts{grid-template-columns:1fr}.admin-account-detail{padding:18px}}
+
+.admin-remove{margin-top:16px;padding:18px 22px;border:1px solid #e5b7b2;border-radius:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.admin-remove p{margin:0;font-size:13px;flex:1 1 240px}
+.admin-remove div{display:flex;gap:8px}
+.admin-remove .danger-button{gap:7px}

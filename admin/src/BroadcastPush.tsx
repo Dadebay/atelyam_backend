@@ -3,11 +3,11 @@ import { Bell, X } from 'lucide-react'
 import { request, type BroadcastStatus, type PushAudience, type PushAudienceCounts } from './api'
 import { useI18n } from './i18n'
 
-export function BroadcastPush({ onClose }: { onClose: () => void }) {
+export function BroadcastPush({ onClose, initialAudience = 'all' }: { onClose: () => void; initialAudience?: PushAudience }) {
   const { t, formatNumber } = useI18n()
   const [counts, setCounts] = useState<PushAudienceCounts | null>(null)
   const [loading, setLoading] = useState(true)
-  const [audience, setAudience] = useState<PushAudience>('all')
+  const [audience, setAudience] = useState<PushAudience>(initialAudience)
   const [title, setTitle] = useState('')
   const [body, setBody] = useState('')
   const [confirm, setConfirm] = useState(false)
@@ -15,7 +15,7 @@ export function BroadcastPush({ onClose }: { onClose: () => void }) {
   const [message, setMessage] = useState('')
   const [job, setJob] = useState<BroadcastStatus | null>(null)
   const requestId = useRef(crypto.randomUUID())
-  const labels: Record<PushAudience, string> = { all: t('audienceAll'), business: t('audienceBusiness'), customer: t('audienceCustomer') }
+  const labels: Record<PushAudience, string> = { all: t('audienceAll'), business: t('audienceBusiness'), customer: t('audienceCustomer'), inactive: t('audienceInactive') }
   const selected = counts?.[audience]
   const sending = job?.state === 'queued' || job?.state === 'sending'
 
@@ -70,7 +70,7 @@ export function BroadcastPush({ onClose }: { onClose: () => void }) {
         <h3><Bell size={18} /> {t('broadcastPush')}</h3>
         <label htmlFor="broadcast-audience">{t('audience')}</label>
         <select id="broadcast-audience" value={audience} disabled={busy || loading || sending} onChange={(event) => { setAudience(event.target.value as PushAudience); invalidate() }}>
-          {(['all', 'business', 'customer'] as PushAudience[]).map((value) => <option key={value} value={value}>{labels[value]}</option>)}
+          {(['all', 'business', 'customer', 'inactive'] as PushAudience[]).map((value) => <option key={value} value={value}>{labels[value]}</option>)}
         </select>
         {selected ? <div className="audience-metrics" role="status">
           <div><span>{t('pushAccounts')}</span><strong>{formatNumber(selected.accounts)}</strong></div>
@@ -79,6 +79,7 @@ export function BroadcastPush({ onClose }: { onClose: () => void }) {
         </div> : <p className="push-note" role="status">{loading ? t('loading') : t('audienceLoadError')}</p>}
         {selected && audience === 'all' && selected.unlinkedDevices > 0 && <p className="audience-hint">{t('pushLegacy', { count: formatNumber(selected.unlinkedDevices) })}</p>}
         {selected && audience !== 'all' && selected.accounts > selected.reachableUsers && <p className="audience-hint">{t('pushUnavailable', { count: formatNumber(selected.accounts - selected.reachableUsers) })}</p>}
+        {selected && audience === 'inactive' && selected.unlinkedDevices > 0 && <p className="audience-hint">{t('pushInactiveLegacy', { count: formatNumber(selected.unlinkedDevices) })}</p>}
         <label htmlFor="broadcast-title">{t('pushTitle')}</label>
         <input id="broadcast-title" value={title} maxLength={100} required disabled={busy || sending} onChange={(event) => { setTitle(event.target.value); invalidate() }} />
         <label htmlFor="broadcast-body">{t('pushBody')}</label>
